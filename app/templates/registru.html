@@ -43,6 +43,8 @@
             display: flex;
             flex-direction: column;
             overflow: hidden; /*?*/
+            position: relative;
+            z-index: 1;
         }
 
         .registry-sidebar-header {
@@ -62,6 +64,10 @@
             background-color: var(--bg-surface);
             padding: 1.5rem; /* pads the future elements inside to the actual borders */
             overflow-y: auto; /* ? */
+            position: relative;
+            z-index: 2;
+            box-shadow: -6px 0 16px -4px rgba(15, 23, 42, 0.08),
+                        6px 0 16px -4px rgba(15, 23, 42, 0.08);
         }
 
         .actions-sidebar{
@@ -74,6 +80,8 @@
             flex-direction: column;
             gap: 0.45rem;
             overflow-y: auto; /* only the sidebar get's scrollable */
+            position: relative;
+            z-index: 1;
         }
 
         .input-group{
@@ -220,8 +228,8 @@
 
         /* add blue ring when clicked inside */
         .input-group input:focus{
-            border-color: yellow;
-            box-shadow: 0 0 0 1.1px rgba(59, 130, 246, 0.3); /* 0.3 = transparency */
+            border-color: rgba(56, 126, 167, 0.741);
+            box-shadow: 0 0 0 1.2px rgba(144, 172, 234, 0.15); 
         }
 
         .input-group select{
@@ -331,13 +339,13 @@
 
         .section-title{
             font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            background-color: #f1f5f9;          
-            border-left: 3px solid var(--accent-color);
-            padding: 0.5rem 0.75rem;
-            border-radius: 5px;
-            margin-bottom: 0.25rem;
+            font-weight: 600;
+            color: #334155;
+            background: linear-gradient(90deg, #eff6ff 0%, #f1f5f9 100%);          
+            border-left: 1px solid #dbeafe;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
         }
         /* -------------------------------------- */
 
@@ -521,12 +529,6 @@
             width: 200px;
             cursor: pointer;
             padding:2px 4px;
-        }
-
-        .section-title{
-            border: 1px solid maroon;
-            padding-left: 95px;
-            font-family: 'Franklin Gothic Medium';
         }
 
         #iesire-title{
@@ -801,6 +803,87 @@
             width: 120px;
         }
         /* -------------------------------------- */
+
+        /* filter */
+
+        .filter-container{
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem; /* flex gap */
+        }
+    
+        .filter-tabs{
+            /* 3 tabs navbar */
+            display: flex;
+            background-color: #e2e8f0;
+            padding: 0.35rem;
+            border-radius: var(--radius);
+            border: 1px solid #cbd5e1;
+            gap: 0.35rem;
+        }
+
+        .filter-tabs-button{
+            flex: 1;
+            padding: 0.55rem 0.75rem;
+            border: none;
+            border-radius: 6px; /* for hover */
+            background-color: transparent;
+            font-family: inherit;
+            font-size: 0.90rem;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .filter-tabs-button:hover{
+            color: var(--text-primary);
+            background-color:  #f1f5f9;
+        }
+
+        .filter-tabs-button:active{
+            background-color: var(--accent-color);
+            color: #ffffff;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+
+        .inline-sentence-row{
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .inline-sentence-row input[type='text']{
+            width: 75px;
+            text-align: center;
+        }
+
+        .details-panel > form{ 
+        /*only a form that sits immideatly after details panel (one level deep)*/
+        /*to split column forms 50-50*/
+            display: flex;
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        #sol-rasp{
+            display: none;
+        }
+
+        .form-section:has(#toggle:checked) #sol-rasp{
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            /* may be prev implemented */
+        }
+
     </style>
 {% endblock %}
 {% block content %}
@@ -929,10 +1012,10 @@
             <button type="button" class="repart-buttons primary-buttons" hx-get="/intrare" hx-target=".details-panel">Adăugare Intrare</button>
             <button type="button" class="repart-buttons primary-buttons" hx-get="/iesire" hx-target=".details-panel">Adăugare Ieșire</button>
             <button type="button" class="repart-buttons">Modificare Document</button>
-            <button type="button" class="repart-buttons" >Asociere Document</button>
+            <button type="button" class="repart-buttons">Asociere Document</button>
 
             <div class="menu-group-label">Căutare & Filtrare</div>
-            <button type="button" class="repart-buttons primary-buttons" hx-get="/filter" hx-target=".details-panel">Filtrare</button>
+            <button type="button" class="repart-buttons primary-buttons" hx-get="/filter-in" hx-target=".details-panel">Filtrare</button>
             <button type="button" class="repart-buttons danger-buttons">Anulare Filtrare</button>
 
             <div class="menu-group-label">Anulare & Ștergere</div>

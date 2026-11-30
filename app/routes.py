@@ -67,9 +67,13 @@ def iesire():
 def intrare():
     return render_template('intrare.html')
 
+@app.route('/reg-details')
+def reg_details():
+    return render_template('reg-details.html')
+
 #methods declare what type of request the route can handle
 @app.route('/card-details', methods=['POST'])
-def details():
+def card_details():
     #request.form = dictionary style containing payload of request.
     #we use get() to not crash if a key does not exist.
     #to implement sql query for the actual document
@@ -87,3 +91,11 @@ def details():
         period_data=record.get('termen_data'), depart=record.get('repartdanu'), description_in=record.get('continut_int'), solutioned=record.get('solras_danu'),
         solutionated_data=record.get('solras_data'), description_out=record.get('continut_ies'), dest_nr=record.get('nrinregdest'), out_mode=record.get('tip_iesire'),
         nr_dest=record.get('nrinregdest'))
+
+@app.route('/filter-in')
+def filter_in():
+    return render_template('filtru-in.html')
+
+@app.route('/filter-out')
+def filter_out():
+    return render_template('filtru-out.html')

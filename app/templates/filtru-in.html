@@ -1,0 +1,44 @@
+{% extends "filtru.html" %}
+
+{% block content %}
+    <div class="form-section">
+        <h3 class="section-title">Filtre Intrări</h3>
+        <div class="form-row">
+            <div class="input-group flex-2">
+                <label for="filtru-issuer">Emitent</label>
+                <input type="text" id="filtru-issuer" name="issuer">
+            </div> 
+            <div class="input-group flex-1">
+                <label for="filter-nr-issuer">Nr. înreg. emitent</label>
+                <input type="text" id="filter-nr-issuer" name="nr_issuer">
+            </div>
+
+        </div>
+
+        <div class="input-group">
+            <label for="filter-input-des">Conținut intrare</label>
+            <textarea id="filter-input-des" rows="1" name="input_des"></textarea>
+        </div>
+        <div class="form-row">
+            <div class="input-group">
+                <label for="filter-answer">Conținut răspuns</label>
+                <textarea id="filter-answer" rows="1" name="answer"></textarea>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="input-group">
+                <label for="filter-in-from">Interval- De La</label>
+                <input type="date" id="filter-in-from" name="date_from">
+            </div>
+            <div class="input-group">
+                <label for="filter-in-to">Interval - Până la</label>
+                <input type="date" id="filter-in-to" name="date_to">
+            </div>
+        </div>
+        <div class="separator"></div>
+        <div class="button-row">
+            <button type="submit" class="repart-buttons primary-buttons">Aplică filtru</button>
+            <button type="button" class="repart-buttons danger-buttons" hx-get="/reg-details" hx-target=".details-panel">Anulează filtru</button>
+        </div>
+    </div>
+{% endblock %}

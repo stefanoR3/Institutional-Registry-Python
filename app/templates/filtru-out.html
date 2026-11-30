@@ -1,0 +1,48 @@
+{% extends "filtru.html" %}
+
+{% block content %}
+    <div class="form-section">
+        <h3 class="section-title">Filtre Ieșiri</h3>
+        <div class="form-row">
+            <div class="input-group flex-2">
+                <label for="filter-issuer">Emitent</label>
+                <input type="text" id="filter-issuer" name="issuer">
+            </div>
+            <div class="input-group flex-1">
+                <label for="filter-nr-issuer">Nr. înreg. emitent</label>
+                <input type="text" id="filter-nr-issuer" name="nr_issuer">
+            </div>
+        </div>
+        <div class="input-group">
+            <div class="input-group">
+                <label for="filter-to">Repartizare către</label>
+                <input type="text" id="filter-to" name="to">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="input-group">
+                <label for="filter-input-des">Conținut intrare</label>
+                <textarea id="filter-input-des" rows="1" name="input-des"></textarea>
+            </div>
+            <div class="input-group">
+                <label for="filter-answer">Conținut răspuns</label>
+                <textarea id="filter-answer" rows="1" name="answer"></textarea>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="input-group">
+                <label for="filter-out-from">Interval - De la</label>
+                <input type="date" id="filter-out-from" name="date_from">
+            </div>
+            <div class="input-group">
+                <label for="filter-out-to">Interval - Până la</label>
+                <input type="date" id="filter-out-to" name="date_to">
+            </div>
+        </div>
+        <div class="separator"></div>
+        <div class="button-row">
+            <button type="submit" class="repart-buttons primary-buttons">Aplică filtru</button>
+            <button type="button" class="repart-buttons danger-buttons">Anulează filtru</button>
+        </div>
+    </div>
+{% endblock %}
