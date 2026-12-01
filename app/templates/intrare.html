@@ -16,13 +16,13 @@
             <div class="form-row" id="in-mod-tip-">
                 <div class="input-group"> <!-- mod intrare/tip intrare-->
                     <label for="mod-intrare">Mod intrare</label>
-                    <select id="mod-intrare">
+                    <select id="mod-intrare" name="mod_intrare">
                         <option value="mail">mail</option>
                         <option value="poștă">poștă</option>
                         <option value="direct">direct</option>
                     </select>
                 </div>
-                <div class="input-group">
+                <div class="input-group" name="tip_intrare">
                     <label for="tip-intrare">Tip intrare</label>
                     <select id="tip-intrare">
                     <!-- to ask to prof -->
@@ -42,7 +42,7 @@
                 </div>
             </div>
             <div class="separator"></div>
-            <div class="check-box-row">
+            <div class="check-box-row" id="for-termen">
                 <input type="checkbox" class="toggle-extra" id="tg">
                 <label for="tg">Termen</label> <!-- clicking for will ceck the box-->
                 <input type="date" class="hidden-input">
@@ -50,7 +50,7 @@
         </div>
     </div>
     <!--column 2-->
-    <div class="form-column" id="second-column">
+    <div class="form-column" id="second-col">
         <div class="form-section" id="fourth-row">
             <h3 class="section-title">2. Conținut, Repartizare & Soluționare</h3>
             <div class="input-group">
@@ -66,40 +66,41 @@
                     <label for="toggle">Soluționat / Răspuns</label> 
                 </div>
             </div>
-            <div class="separator"></div>
             <div id="sol-rasp">
-                <div class="form-row" id="sol-rasp-row">
-                    <div class="input-group">
-                        <label for="in-sol-date">La data</label>
-                        <input type="date" id="in-sol-date" name="sol_date">
+                <div class="sol-rasp-inner"
+                    <div class="form-row" id="sol-rasp-row">
+                        <div class="input-group">
+                            <label for="in-sol-date">La data</label>
+                            <input type="date" id="in-sol-date" name="sol_date">
+                        </div>
+                        <div class="input-group">
+                            <label for="in-nr-dest">Nr-I-Dest</label>
+                            <input type="text" id="in-nr-dest" name="nr_dest" value="">
+                        </div>
                     </div>
                     <div class="input-group">
-                        <label for="in-nr-dest">Nr-I-Dest</label>
-                        <input type="text" id="in-nr-dest" name="nr_dest" value="">
+                        <label for="in-sol-continut">Conținut răspuns</label>
+                        <textarea id="in-sol-continut" name="sol_continut" rows="3"></textarea>
+                    </div>
+                    <div class="form-row" id="last-row">
+                        <div class="input-group">
+                            <label for="in-mod-iesire">Mod ieșire</label>
+                            <select id="in-mod-iesire" name="mod_iesire">
+                                <option value="mail">Mail</option>
+                                <option value="poștă">Poștă</option>
+                                <option value="direct">Direct</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="in-mail">Mail</label>
+                            <input type="email" id="in-mail" name="mail" placeholder="nume@dom.ro">
+                        </div>
                     </div>
                 </div>
-                <div class="input-group">
-                    <label for="in-sol-continut">Conținut răspuns</label>
-                    <textarea id="in-sol-continut" name="sol_continut" rows="3"></textarea>
-                </div>
-                <div class="form-row" id="last-row">
-                    <div class="input-group">
-                        <label for="in-mod-iesire">Mod ieșire</label>
-                        <select id="in-mod-iesire" name="mod_iesire">
-                            <option value="mail">Mail</option>
-                            <option value="poștă">Poștă</option>
-                            <option value="direct">Direct</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label for="in-mail">Mail</label>
-                        <input type="email" id="in-mail" name="mail" placeholder="nume@dom.ro">
-                    </div>
-                </div>
-            </div>
             <div class="button-row">
-                <button type="submit" class="repart-buttons primary-buttons" id="save">Accept</button>
-                <button type="button" class="repart-buttons danger-buttons" id="quit">Renunț</button> 
+            <button type="submit" class="repart-buttons primary-buttons" id="save">Accept</button>
+            <button type="button" class="repart-buttons danger-buttons" id="quit">Renunț</button> 
+            </div>
             </div>
         </div>
     </div>

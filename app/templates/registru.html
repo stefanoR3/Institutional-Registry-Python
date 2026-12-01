@@ -132,6 +132,14 @@
             width: 100%;
         }
 
+        .form-section:has(#toggle:checked) #sol-rasp{
+            grid-template-rows: 1fr;
+            opacity: 1;
+            padding: 0.85rem 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
         .form-column{
             flex: 1;
             display: flex;
@@ -149,11 +157,13 @@
 
         .form-row .input-group{
             flex: 1;
+            min-width: 0;
         }
 
         .check-box-row{
             display: flex;
             align-items: center;
+            gap: 3.3px;
             min-height: 40px;
             justify-content: start;
         }
@@ -183,9 +193,10 @@
         .button-row{
             display: flex;
             gap: 0.5rem;
+            margin-top: 0.25rem;
         }
 
-        .button-row .btn{
+        .button-row .repart-buttons{
             flex: 1;
             text-align: center;
             padding: 0.5rem 0.4rem;
@@ -199,6 +210,11 @@
         .separator{
             margin: 35px 0;
             border-top: 1.2px solid rgba(136, 129, 124, 0.356);
+        }
+
+        #sep-intrare{
+            margin-top: 0px;
+            margin-bottom: 8px;
         }
 
         .input-size{
@@ -241,7 +257,7 @@
             background-color: #ffffff;
             cursor: pointer; /* change hand to a picky one to show it is interactive */
             outline: none; /* standard button highlight (old) */
-            width: 70px;
+            width: 100%;
         }
 
         .input-group select:focus{
@@ -321,6 +337,26 @@
             transition: opacity 0.15s ease;
         }
 
+        .check-box-row .hidden-input{
+            margin-left: 0.45rem;
+            width: 145px;
+            padding: 0.4rem 0.6rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            visibility: hidden;
+            opacity: 0; /*for transition*/
+            pointer-events: none;
+            transition: opacity 0.15 ease;
+        }
+
+        .check-box-row:has(#tg:checked) .hidden-input{
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
         /* show only when la data checkbox is checked */
         .form-row:has(#solutioned-check:checked) .hidden-date{
             display: flex;
@@ -331,6 +367,10 @@
         .check-box-row:has(#doc-term:checked) .hidden-input{
             visibility: visible;
             opacity: 1;
+        }
+
+        #for-termen{
+            margin-bottom: 40px;
         }
 
         .date-group input{
@@ -402,14 +442,15 @@
         }
 
         .danger-buttons{
-            color:  #dc2626;
-            background-color: #fef2f2;
-            border-color: #fecaca;
+            color:  #475569;;
+            background-color: #fdf2f2; 
+            border-color: #e7c9c9; 
         }
 
         .danger-buttons:hover{
-            background-color:  #fee2e2;
-            border-color: #fca5a5;
+            color: #1e293b;
+            background-color: #fbe5e5;
+            border-color: #dcaaaa;
         }
 
         .filter-buttons{
@@ -603,59 +644,9 @@
 
         /* iesire template */
 
-        #out-panel{
-            width:85%;
-            height: 85%;
-            margin-left: 100px;
-            margin-top: 10px;
-        }
-
-        #out-1{
-            width: 300px;
-            height: 190px;
-            padding: 20px 20px;
-        }
-
-        #out-2{
-            width: 300px;
-            height: 190px;
-            justify-content: space-between;
-            margin-left: 60px;
-            padding: 20px 20px;
-        }
-
-        #out-top{
-            justify-content: center;
-            border: 0.5px solid aliceblue;
-            width: 900px;
-            margin-left: 70px;
-            height: 220px;
-            margin-bottom: 0px;
-        }
-
-        #out-2-in{
-            height: 120px;
-            width: 70%;
-        }
-
-        #cont-dest-out{
-            margin-top: 1px;
-            margin-left: 370px;
-        }
-
         #first-box{
             margin-top: 30px;
             margin-bottom: 30px;
-        }
-
-        #save{
-            background-color: rgba(20, 163, 84, 0.505);
-            height: 40px;
-        }
-
-        #quit{
-            background-color: rgba(174, 32, 16, 0.432);
-            height: 40px;
         }
 
         /* -------------------------------------- */
@@ -716,16 +707,6 @@
             margin-bottom: 30px;
         }
 
-        #save{
-            background-color: rgba(20, 163, 84, 0.505);
-            height: 40px;
-        }
-
-        #quit{
-            background-color: rgba(174, 32, 16, 0.432);
-            height: 40px;
-        }
-
         #forth-box{
             width: 900px;
             margin-left: 80px;
@@ -762,40 +743,18 @@
             width: 50%;
         }
 
-        #tg{
-            width: 10%;
-        }
         #forth-sec{
-            height: auto;
-            width: auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
         }
 
-        #hidden-sol-rasp{
-            height: 121px;
-            width:200px;
-            margin: 0px 0px;
-        }
-
-        #sol-rasp{
-            height: 200px;
-            width: 550px;
-            margin: 0px 0px;
-            flex-direction: column;
-        }
-
-        #sol-rasp-row{
-            width: 80%;
-            height: 40px;
-            margin: 0px 0px;
-            margin-bottom: 35px;
+        #forth-sec .repart-buttons{
+            text-align: center;
         }
 
         #sol-label{
             margin-left: 20px;
-        }
-
-        #last-row{
-            width: 400px;
         }
 
         #last-sub-row{
@@ -874,14 +833,23 @@
         }
 
         #sol-rasp{
-            display: none;
+            display: grid;
+            grid-template-rows: 0fr; /* collapsed height (0% of content height)*/
+            opacity: 0;
+            padding: 0;
+            border-top: 0px solid transparent;
+            border-bottom: 0px solid transparent;
+            transition: grid-template-rows 0.35s ease,
+                        opacity 0.25s ease,
+                        padding 0.35s ease,
+                        border-color 0.35s ease;
         }
 
-        .form-section:has(#toggle:checked) #sol-rasp{
+        .sol-rasp-inner{
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            /* may be prev implemented */
+            gap: 0.85rem;
         }
 
     </style>

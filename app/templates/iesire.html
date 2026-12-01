@@ -1,47 +1,50 @@
-<div class="form-section" id="out-panel">
-    <h3 id="iesire-title">Iesire</h3>
-    <div class="form-row" id="out-top">
-        <div class="input-group" id="out-1">
-            <div class="check-box-row" id="first-box">
-                <label>Numar document</label>
-                <input type="text">
+<form>
+    <div class="form-column" id="out-first-column">
+        <div class="form-section" id="out-panel">
+            <h3 class="section-title">1. Date Ieșire & Expeditor</h3>
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="out-doc-num">Număr document</label>
+                    <input type="text" id="out-doc-num" name="doc_num">
+                </div>
+                <div class="input-group">
+                    <label for="out-doc-date">Din data</label>
+                    <input type="date" id="out-doc-date" name="doc_date">
+                </div>
             </div>
-            <div class="check-box-row">
-                <label>Din data</label>
-                <input type="date">
+            <div class="form-row">
+                <div class="input-group flex-1">
+                    <label for="out-mod">Mod ieșire</label>
+                    <select id="out-mod" name="mod_iesire">
+                        <option value="mail">Mail</option>
+                        <option value="poștă">Poștă</option>
+                        <option value="direct">Direct</option>
+                    </select>
+                </div>
+                <div class="input-group flex-2">
+                    <label for="out-destinatar">Destinatar</label>
+                    <input type="text" id="out-destinatar" name="destinatar">
+                </div>
+            </div>
+            <div class="separator"></div>
+            <div class="input-group">
+                <label for="out-comp">De la compartiment</label>
+                <textarea id="out-comp" name="comp_submit" rows="3"></textarea>
             </div>
         </div>
-        <div class="input-group" id="out-2">
-            <div class="check-box-row">
-                <label>Mod iesire</label>
-                <select>
-                    <option value="mail">mail</option>
-                    <option value="poștă">poștă</option>
-                    <option value="direct">direct</option>
-                </select>
+    </div>
+    <div class="form-column" id="out-second-column">
+        <div class="form-section" id="cont-dest-out">
+            <h3 class="section-title">2. Conținut Document Ieșire</h3>
+            <div class="input-group">
+                <label for="out-continut">Conținut</label>
+                <textarea id="out-continut" name="continut" rows="7"></textarea>
             </div>
-            <div class="form-section" id="out-2-in">
-                <label>De la compartiment</label>
-                <textarea name="comp-submit" rows="5" cols="20"></textarea>
+            <div class="separator"></div>
+            <div class="button-row">
+                <button type="submit" class="repart-buttons primary-buttons" id="save">Accept</button>
+                <button type="button" class="repart-buttons danger-buttons" id="quit">Renunț</button>
             </div>
         </div>
     </div>
-    <div class="form-section" id="cont-dest-out">
-        <div class="input-group">
-            <label for class="textarea">Continut</label>
-            <textarea name="continut" cols="40" rows="6"></textarea>
-            <label>destinatar</label>
-            <input type="text">
-            <label>Mod iesire</label>
-            <select>
-                <option value="mail">mail</option>
-                <option value="poștă">poștă</option>
-                <option value="direct">direct</option>
-            </select>
-        </div>
-    </div>
-    <div class="form-row">
-        <button class="repart-buttons" id="save">Accept</button>
-        <button class="repart-buttons" id="quit">Renunt</button>
-    </div>
-</div>
+</form>
