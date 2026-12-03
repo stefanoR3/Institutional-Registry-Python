@@ -92,10 +92,43 @@ def card_details():
         solutionated_data=record.get('solras_data'), description_out=record.get('continut_ies'), dest_nr=record.get('nrinregdest'), out_mode=record.get('tip_iesire'),
         nr_dest=record.get('nrinregdest'))
 
-@app.route('/filter-in')
+@app.route('/filter/in')
 def filter_in():
     return render_template('filtru-in.html')
 
-@app.route('/filter-out')
+@app.route('/filter/in/response', methods=['POST'])
+def filter_in_outcome():
+    emitent = request.form.get('issuer', )
+    nr_emitent = request.form.get('nr_issuer')
+    cont_int = request.form.get('input_des')
+    cont_ies = request.form.get('answer')
+    int_start = request.form.get('date_from')
+    int_end = request.form.get('date_to')
+
+    connection = reg_mod.get_connection()
+    with connection.cursor() as cursor:
+        stmt = """SELECT iddoc, nrinreg, dtinreg, subnrinreg, subdtinreg, inties, modintrare, tipintrare, termen_zile, termen_data, emitent, emailemitent, nrinregemit, dtinregemit, destinatar, emaildestinatar, compartiment_ies, continut_int,
+            continut_ies, repartdanu, repartizat, dtrepar, tipiesire, modexp, solras_danu, solras_data, nrinregdest, dtinregdest, nrinreg_cnx, dtinreg_cnx, inddos, mot_anul, stare, utilizator, last_update FROM registru WHERE """
+        
+    if emitent is not None: stmt += "emitent = %s"
+    if nr_emitent is not None: stmt += "AND nrinregemit = %s"
+    if cont_int is not None: stmt += "AND continut_int = %s"
+    if cont_ies is not None: stmt += "AND continut_ies = %s"
+    if int_start and int_end is not None: stmt += "AND dtinreg BETWEEN %s AND %s"
+    else: 
+        if int_start is not None: stmt += "AND dtinreg = %s"
+
+    def not_None(x):
+        return x is not None
+
+    variables = [emitent, nr_emitent, cont_int, cont_ies, int_start, int_end]
+    variables = filter(not_None, variables)
+    cursor.execute(stmt,(variables))
+    records = cursor.fetchone()
+
+    return render_template('registru.html', doc_nr=records.get('nrinreg'), doc_date=records.get('dtinreg'))
+
+
+@app.route('/filter/out')
 def filter_out():
     return render_template('filtru-out.html')

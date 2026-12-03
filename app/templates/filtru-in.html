@@ -37,7 +37,7 @@
         </div>
         <div class="separator"></div>
         <div class="button-row">
-            <button type="submit" class="repart-buttons primary-buttons">Aplică filtru</button>
+            <button type="submit" class="repart-buttons primary-buttons" hx-post="filter/in/response" hx-target=".registry-list" hx-swap="beforeend">Aplică filtru</button>
             <button type="button" class="repart-buttons danger-buttons" hx-get="/reg-details" hx-target=".details-panel">Anulează filtru</button>
         </div>
     </div>

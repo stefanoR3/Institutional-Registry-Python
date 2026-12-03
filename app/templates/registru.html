@@ -852,13 +852,134 @@
             gap: 0.85rem;
         }
 
+        /* FILTER badges */
+
+        .active-filters-bar{
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            background: linear-gradient(90deg, #eff6ff 0%, #f1f5f9 100%);
+            border-bottom: 1px solid transparent;
+        }
+
+        .filter-status-label{
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #334155;
+            margin-right: auto;
+        }
+
+        .filter-symbol{
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(15,23,42,0.08);
+            transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        box-shadow 0.25s ease;
+        }
+
+        .filter-bar-inner{
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0 1rem; /* not animated */
+        }
+
+        /*attached means: element with both classes*/
+        /*separate means: child 'is visible' inside active-filters-bar */
+        .active-filters-bar.is-visible{
+            animation: dropDownOpen ease 0.35s forwards;
+        }
+
+        .active-filters-bar.is-visible .filter-bar-inner{
+            /* forward locks the element to finish (does not vasish) */
+            animation: paddingExpand 0.35s ease forwards;
+        }
+
+        .filter-symbol:hover{
+            transform: scale(1.14);
+        }
+
+        .badge-intrare{
+            background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+            color: #1d4ed8;
+            border: 1px solid #93c4fdb5;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .badge-intrare:hover{
+            box-shadow: 0 4px 8px rgba(29, 78, 216, 0.14),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .badge-iesire{
+            background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);        
+            color: #3730a3;                    
+            border: 1px solid #a5b4fcb8;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+        .badge-iesire:hover{
+            box-shadow: 0 4px 8px rgba(15, 23, 42, 0.12),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes dropDownOpen{
+            from{
+                grid-template-rows: 0fr;
+                opacity: 0;
+                border-bottom-color: transparent;
+            }
+
+            to{
+                grid-template-rows: 1fr;
+                opacity: 1;
+                border-bottom-color: #e2e8f0;
+            }
+        }
+
+        @keyframes paddingExpand{
+            from{
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+
+            to{
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+        }
+
     </style>
 {% endblock %}
 {% block content %}
     <div class="app-layout">
         <aside class="registry-sidebar"> <!--for future feets-->
             <div class="registry-sidebar-header">Documente Înregistrate</div>
+            <div class="active-filters-bar is-visible">
+                <div class="filter-bar-inner">
+                    <span class="filter-status-label">Filtre active:</span> 
+                    <span class="filter-symbol badge-intrare" title="Filtru Intrări activ">I</span>
+                    <span class="filter-symbol badge-iesire" title="Filtru Ieșiri activ">E</span>
+                </div>
+            </div>
             <div class="registry-list">
+                {% for nr, date  in zip(doc_nr, doc_date) %}
+                    <div class="document-card"></div>
+                        <div class="doc-number">nr</div>
+                        <div class="doc-date">date</div>
+                    </div>
+                {% endfor %}
                 <div class="document-card"> <!-- this div inherit both document-card and active class-->
                     <div class="doc-number">56456</div>
                     <div class="doc-date">30/09/2026</div>
@@ -983,7 +1104,7 @@
             <button type="button" class="repart-buttons">Asociere Document</button>
 
             <div class="menu-group-label">Căutare & Filtrare</div>
-            <button type="button" class="repart-buttons primary-buttons" hx-get="/filter-in" hx-target=".details-panel">Filtrare</button>
+            <button type="button" class="repart-buttons primary-buttons" hx-get="/filter/in" hx-target=".details-panel">Filtrare</button>
             <button type="button" class="repart-buttons danger-buttons">Anulare Filtrare</button>
 
             <div class="menu-group-label">Anulare & Ștergere</div>
