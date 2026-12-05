@@ -12,6 +12,7 @@
         .registry-list{
             display: flex; /* layout mode, used to stack items in column (cards). Flexbox is a html tool for alignment */
             flex-direction: column; /* stacks items vertically */
+            min-height: 0;
             gap: 0.5rem; /* manage space trough cards(divs) -> that's why we used div->flexbox */
             padding: 0.75rem;
             overflow-y: auto;
@@ -22,9 +23,10 @@
             display: flex; /* used to sit list on the left and details on the right */
             gap: 0px;
             max-width: 1600px;
-            height: calc(100vh - var(--navbar-height) -2rem);
+            height: calc(100vh - var(--navbar-height) - 2rem);
             margin: 0 auto;
             min-height:600px; /* this can't get smaller than this */
+            max-height: calc(100vh - var(--navbar-height) - 2.5rem);
             background-color: var(--bg-surface);
             border: 1px solid #cbd5e1;
             border-radius: 12px;
@@ -36,7 +38,7 @@
         /* left-column */
         .registry-sidebar{
             width: 240px;
-            flex-shrink: 0px; /*?*/
+            flex-shrink: 0; /*can't get shrinked by other elements*/
             background-color:  #f8fafc;
             border: 1px solid var(--border-color);
             border-right: 1px solid #e2e8f0;
@@ -68,6 +70,18 @@
             z-index: 2;
             box-shadow: -6px 0 16px -4px rgba(15, 23, 42, 0.08),
                         6px 0 16px -4px rgba(15, 23, 42, 0.08);
+        }
+
+        /* target a fieldset that is direct child > of form anywhere inside details panel */
+        .details-panel form > fieldset{
+            border: none;
+            padding: 0;
+            margin: 0;
+            min-width: 0;
+            display: flex;
+            gap: 1.5rem;
+            width: 100%;
+            align-items: flex-start;
         }
 
         .actions-sidebar{
@@ -105,8 +119,25 @@
             transition: border-color 0.2 ease, box-shadow 0.2 ease;
         }
 
+        .input-group input:disabled,
+        .input-group select:disabled,
+        .input-group textarea:disabled{
+            background-color: #f8fafc;
+            border-color: #e2e8f0;
+            color: var(--text-primary);
+            font-weight: 500;
+            cursor: default;
+            opacity: 1; /* prevents browser from dimming the text */
+            -webkit-text-fill-color: var(--text-primary); /*to not let browser override*/
+        }
+
         .input-group select{
             width: 60% !important;
+        }
+
+        .input-group select:disabled{
+            appearance: none;
+            -webkit-appearance: none;
         }
 
         .input-group textarea{
@@ -414,6 +445,7 @@
             border: 1px solid #cdb5e1;
             background-color: #f8fafc;
             color: var(--text-primary);
+            visibility: visible;
             /* for what ?*/
             transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
                         transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1),
@@ -430,10 +462,19 @@
             z-index: 2;
         }
 
+        .repart-buttons:disabled{
+            visibility: hidden;
+        }
+
+        .repart-buttons.visible{
+            visibility: visible;
+        }
+
         .primary-buttons{
             background-color: #2564ebe0;
             border-color: var(--accent-color);
             color: #ffffff;
+            visibility: visible;
         }
 
         .primary-buttons:hover{
@@ -974,133 +1015,136 @@
                 </div>
             </div>
             <div class="registry-list">
-                {% for nr, date  in zip(doc_nr, doc_date) %}
-                    <div class="document-card"></div>
-                        <div class="doc-number">nr</div>
-                        <div class="doc-date">date</div>
+                {% for record in records %}
+                    <div class="document-card" hx-post="/card-details" hx-trigger="click
+                    "hx-target="#details" hx-vals='{"card_nr": "{{ record.nrinreg }}", "card_date" : "{{ record.dtinreg }}" }'>
+                        <div class="doc-number" name="number">{{record.nrinreg}}</div>
+                        <div class="doc-date" name="date">{{record.dtinreg}}</div>
                     </div>
                 {% endfor %}
-                <div class="document-card"> <!-- this div inherit both document-card and active class-->
-                    <div class="doc-number">56456</div>
-                    <div class="doc-date">30/09/2026</div>
-                </div>
-                <div class="document-card">
-                    <div class="doc-number">18985</div> <!-- div stands for division (empty box)-->
-                    <div class="doc-date">28/09/2026</div> <!-- we can think the class a sticky note to css-->
-                </div>
             </div>
         </aside>
         <div class="details-panel"> <!-- first grouped section -->
             <!--<h3 class="section-title">Document - Intrare</h3>-->
-            <div class="form-column" id="first-column">
-                <div class="form-section">
-                    <h3 class="section-title">1. Data Înregistrare</h3>
-                    <div class="form-row"><!-- numar/data -->
-                        <div class="input-group" id="number"> <!-- input: document number -->
-                            <label for="doc-num">Număr document</label>
-                            <input type="text" id="doc-num" value="675787">
+            <form id="details">
+                <fieldset {% if modify == False %} disabled {% endif %}>
+                    <div class="form-column" id="first-column">
+                        <div class="form-section">
+                            <h3 class="section-title">1. Data Înregistrare</h3>
+                            <div class="form-row"><!-- numar/data -->
+                                <div class="input-group" id="number"> <!-- input: document number -->
+                                    <label for="doc-num">Număr document</label>
+                                    <input type="text" id="doc-num" value="675787">
+                                </div>
+                                <div class="input-group date-group"> <!-- input: document date -->
+                                    <label for="doc-date">Din data</label>
+                                    <input type="date" id="doc-date" value="2026-02-20">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group"> <!-- mod intrare/tip intrare-->
+                                    <label for="mod-intrare">Mod intrare</label>
+                                    <select id="mod-intrare">
+                                        <option value="mail">mail</option>
+                                        <option value="poștă">poștă</option>
+                                        <option value="direct">direct</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="tip-intrare">Tip intrare</label>
+                                    <select id="tip-intrare">
+                                    <!-- to ask to prof -->
+                                        <option value="hardcore">aux</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
-                        <div class="input-group date-group"> <!-- input: document date -->
-                            <label for="doc-date">din data:</label>
-                            <input type="date" id="doc-date" value="2026-02-20">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="input-group"> <!-- mod intrare/tip intrare-->
-                            <label for="mod-intrare">Mod intrare</label>
-                            <select id="mod-intrare">
-                                <option value="mail">mail</option>
-                                <option value="poștă">poștă</option>
-                                <option value="direct">direct</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label for="tip-intrare">Tip intrare</label>
-                            <select id="tip-intrare">
-                            <!-- to ask to prof -->
-                                <option value="hardcore">aux</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-section">
-                    <h3 class="section-title">2. Detalii Emitent & Termen</h3>
-                    <div class="form-row">
-                        <div class="input-group flex-2">
-                            <label for="issuer-select">Emitent</label>
-                            <select id="issuer-select">
-                                <option value="Maria Dascalu">Maria Dascalu</option>
-                                <option value="Marina Apreotesei">Marina Apreotesei</option>
-                            </select>
-                        </div>
-                        <div class="input-group flex-1">
-                            <label for="issuer-inreg" id="label-checkbox">Nr înregistrare emitent</label>
-                            <input type="text" id="issuer-inreg" value="">
-                        </div>
-                    </div>
-                    <div>
-                        <div class="separator"></div>
-                        <div class="check-box-row">
-                            <input type="checkbox" class="toggle-extra" id="doc-term">
-                            <label for="doc-term">Termen</label> <!-- clicking for will ceck the box-->
-                            <input type="date" class="hidden-input">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="form-column">
-                <div class="form-section">
-                    <div class="check-box-row">
-                        <input type="checkbox" class="toggle-extra" id="rep-document">
-                        <label for="rep-document">Document repartizat</label>
-                    </div>      <!-- css can only style!-->
-                    <div class="button-row">
-                        <button type="button" class="repart-buttons">Modifică repartizări</button>
-                        <button type="button" class="repart-buttons">Vezi repartizări</button>
-                        <button type="button" class="repart-buttons danger-buttons">Anulează repartizări</button>
-                    </div>
-                    <div class="input-group">
-                        <label for="cont-intrare">Conținut intrare</label>
-                        <textarea id="cont-intrare" name="cont-intrare" rows="3"></textarea>
-                    </div>
-                </div>
-                <div class="form-section">
-                    <div class="form-row">
-                        <div class="check-box-row flex-1">
-                            <input type="checkbox" class="toggle-extra" id="solutioned-check">
-                            <label for="solutioned-check">Soluționat/Răspuns</label> <!--works only with id, used to click the words too-->
-                        </div>
-                        <div class="input-group flex-1 hidden-date">
-                            <label for="sol-date">La data</label>
-                            <input type="date" id="sol-date" value="">
+                        <div class="form-section">
+                            <h3 class="section-title">2. Detalii Emitent & Termen</h3>
+                            <div class="form-row">
+                                <div class="input-group flex-2">
+                                    <label for="issuer-select">Emitent</label>
+                                    <select id="issuer-select">
+                                        <option value="Maria Dascalu">Maria Dascalu</option>
+                                        <option value="Marina Apreotesei">Marina Apreotesei</option>
+                                    </select>
+                                </div>
+                                <div class="input-group flex-1">
+                                    <label for="issuer-inreg" id="label-checkbox">Nr înregistrare emitent</label>
+                                    <input type="text" id="issuer-inreg" value="">
+                                </div>
+                            </div>
+                            <div>
+                                <div class="separator"></div>
+                                <div class="check-box-row">
+                                    <input type="checkbox" class="toggle-extra" id="doc-term">
+                                    <label for="doc-term">Termen</label> <!-- clicking for will ceck the box-->
+                                    <input type="date" class="hidden-input">
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="input-group">
-                        <label for="cont-iesire">Conținut ieșire</label>
-                        <textarea id="cont-iesire" name="cont-iesire" rows="3"></textarea>
-                    </div>
-                    <div class="form-row">
-                        <div class="input-group">
-                            <label for="nr-dest">Nr-I-Dest</label>
-                            <input id="nr-dest" type="text" value=""> 
+                    <div class="form-column">
+                        <div class="form-section">
+                            <div class="check-box-row">
+                                <input type="checkbox" class="toggle-extra" id="rep-document">
+                                <label for="rep-document">Document repartizat</label>
+                            </div>      <!-- css can only style!-->
+                            <div class="button-row">
+                                <button type="button" class="repart-buttons visible">Modifică repartizări</button>
+                                <button type="button" class="repart-buttons visible">Vezi repartizări</button>
+                                <button type="button" class="repart-buttons danger-buttons visible">Anulează repartizări</button>
+                            </div>
+                            <div class="input-group">
+                                <label for="cont-intrare">Conținut intrare</label>
+                                <textarea id="cont-intrare" name="cont-intrare" rows="3"></textarea>
+                            </div>
                         </div>
-                        <div class="input-group">
-                            <label for="mod-iesire">Mod ieșire</label>
-                            <select id="mod-iesire">
-                                <option value="mail">mail</option>
-                                <option value="poștă">poștă</option>
-                                <option value="direct">direct</option>
-                            </select>
+                        <div class="form-section">
+                            <div class="form-row">
+                                <div class="check-box-row flex-1">
+                                    <input type="checkbox" class="toggle-extra" id="solutioned-check">
+                                    <label for="solutioned-check">Soluționat/Răspuns</label> <!--works only with id, used to click the words too-->
+                                </div>
+                                <div class="input-group flex-1 hidden-date">
+                                    <label for="sol-date">La data</label>
+                                    <input type="date" id="sol-date" value="">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="cont-iesire">Conținut ieșire</label>
+                                <textarea id="cont-iesire" name="cont-iesire" rows="3"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="nr-dest">Nr-I-Dest</label>
+                                    <input id="nr-dest" type="text" value=""> 
+                                </div>
+                                <div class="input-group">
+                                    <label for="mod-iesire">Mod ieșire</label>
+                                    <select id="mod-iesire">
+                                        <option value="mail">mail</option>
+                                        <option value="poștă">poștă</option>
+                                        <option value="direct">direct</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <!--render this only when Edit Mode is active-->
+                        <div class="button-row">
+                            <button type="submit" class="repart-buttons primary-buttons">Salvează</button>
+                            <button type="button" class="repart-buttons danger-buttons">Anulează</button>
                         </div>
                     </div>
-                </div>
-            </div>
+                </fieldset>
+            </form>
         </div>
         <aside class="actions-sidebar">
             <div class="menu-group-label" id="first-label">Operațiuni Document</div>
             <button type="button" class="repart-buttons primary-buttons" hx-get="/intrare" hx-target=".details-panel">Adăugare Intrare</button>
             <button type="button" class="repart-buttons primary-buttons" hx-get="/iesire" hx-target=".details-panel">Adăugare Ieșire</button>
-            <button type="button" class="repart-buttons">Modificare Document</button>
+            <button type="button" class="repart-buttons"
+                    hx-post="/registru" hx-vals="{'modify': 'False'}" hx-target=".details-panel">Modificare Document</button>
             <button type="button" class="repart-buttons">Asociere Document</button>
 
             <div class="menu-group-label">Căutare & Filtrare</div>

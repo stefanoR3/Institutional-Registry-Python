@@ -24,13 +24,14 @@ def login():
     return render_template('login.html', title='Sign In', form=form)
 
 @app.route('/registru')
+#any fetch of data will return a list of dictionaries
 def registru():
-    df = pd_mod.get_registry_data()
-    pd_mod.format_registry_data(df)
-    nr_inreg_list = df['Număr']
-    data_list = df['din data']
-
-    return render_template('registru.html', title='Registru', nr_inreg_list=nr_inreg_list, data_list=data_list)
+    connection = reg_mod.get_connection()
+    with connection.cursor() as cursor:
+        stmt = "select nrinreg, dtinreg FROM registru"
+        cursor.execute(stmt)
+        records = cursor.fetchall()
+    return render_template('registru.html', title='Registru', records=records, modify=False)
 
 @app.route('/filter')
 def filter():
@@ -77,20 +78,20 @@ def card_details():
     #request.form = dictionary style containing payload of request.
     #we use get() to not crash if a key does not exist.
     #to implement sql query for the actual document
-    nr = request.form.get('number')
-    date = request.form.get('datee')
+    card_nr = request.form.get('card_nr')
+    card_date = request.form.get('card_date')
     connection = reg_mod.get_connection()
     with connection.cursor() as cursor:
         stmt = """SELECT iddoc, nrinreg, dtinreg, subnrinreg, subdtinreg, inties, modintrare, tipintrare, termen_zile, termen_data, emitent, emailemitent, nrinregemit, dtinregemit, destinatar, emaildestinatar, compartiment_ies, continut_int,
             continut_ies, repartdanu,repartizat, dtrepar, tipiesire, modexp, solras_danu, solras_data, nrinregdest, dtinregdest, nrinreg_cnx, dtinreg_cnx, inddos, mot_anul, stare, utilizator, last_update FROM registru WHERE nrinreg=%s"""
-        cursor.execute(stmt,(nr))
+        cursor.execute(stmt,(card_nr))
         record = cursor.fetchone()
         print(type(record))
-    return render_template('card-details.html', document_number=nr, document_date=date, input_mode=record.get('modintrare'),
-        type_mode=record.get('tipintrare'), issuer=record.get('emitent'), nr_issuer=record.get('nrinregemit'), period_days=record.get('termen_zile'),
-        period_data=record.get('termen_data'), depart=record.get('repartdanu'), description_in=record.get('continut_int'), solutioned=record.get('solras_danu'),
-        solutionated_data=record.get('solras_data'), description_out=record.get('continut_ies'), dest_nr=record.get('nrinregdest'), out_mode=record.get('tip_iesire'),
-        nr_dest=record.get('nrinregdest'))
+    return render_template('card-details.html', document_number=card_nr, document_date=card_date, input_mode=record.get('modintrare'),
+        type_mode=record.get('tipintrare'), issuer=record.get('emitent'), nr_issuer=record.get('nrinregemit'), period_days=record.get('termen_zile',0),
+        period_data=record.get('termen_data'), allocated=record.get('repartdanu'), description_in=record.get('continut_int'), solutioned=record.get('solras_danu'),
+        solutionated_date=record.get('solras_data'), description_out=record.get('continut_ies'), dest_nr=record.get('nrinregdest'), out_mode=record.get('tip_iesire'),
+        modify=False)
 
 @app.route('/filter/in')
 def filter_in():

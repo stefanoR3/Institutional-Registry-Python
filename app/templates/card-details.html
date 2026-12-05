@@ -1,115 +1,105 @@
-
-<div class="form-column" id="first-column">
-    <div class="form-section" id="first_square">
-        <div class="form-row"><!-- numar/data -->
-            <div class="input-group" id="number"> <!-- input: document number -->
-                <label>Număr document</label>
-                {% if document_number %}
-                    <input type="text" value={{document_number}}>
-                {% endif %}
+<fieldset {% if modify == False %} disabled {% endif %}>
+    <div class="form-column" id="first-column">
+        <div class="form-section">
+            <h3 class="section-title">1. Data Înregistrare</h3>
+            <div class="form-row"><!-- numar/data -->
+                <div class="input-group" id="number"> <!-- input: document number -->
+                    <label for="doc-num">{{ document_number }}</label>
+                    <input type="text" id="doc-num">
+                </div>
+                <div class="input-group date-group"> <!-- input: document date -->
+                    <label for="doc-date">La data</label>
+                    <input type="date" id="doc-date" value="{{ document_date }}">
+                </div>
             </div>
-            <div class="input-group" id="date"> <!-- input: document date -->
-                <label>din data:</label>
-                {% if document_date %}
-                    <input type="text" value={{document_date}}>
-                {% endif %}
+            <div class="form-row">
+                <div class="input-group"> <!-- mod intrare/tip intrare-->
+                    <label for="mod-intrare">Mod intrare</label>
+                    <select id="mod-intrare">
+                        <option value="{{input_mode}}">{{ input_mode }}</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="tip-intrare">Tip intrare</label>
+                    <select id="tip-intrare">
+                    <!-- to ask to prof -->
+                        <option value="{{ type_mode }}">{{ type_mode }}</option>
+                    </select>
+                </div>
             </div>
         </div>
-        <div class="separator"></div>
-        <div class="form-row">
-            <div class="input-group"> <!-- mod intrare/tip intrare-->
-                <label>Mod intrare</label>
-                <select>
-                    <option value="{{input_mode}}">{{input_mode}}</option>
-                </select>
+        <div class="form-section">
+            <h3 class="section-title">2. Detalii Emitent & Termen</h3>
+            <div class="form-row">
+                <div class="input-group flex-2">
+                    <label for="issuer-select">Emitent</label>
+                    <select id="issuer-select">
+                        <option value="{{ issuer }}">{{ issuer }}</option>
+                    </select>
+                </div>
+                <div class="input-group flex-1">
+                    <label for="issuer-inreg" id="label-checkbox">Nr înregistrare emitent</label>
+                    <input type="text" id="issuer-inreg" value="{{ nr_issuer }}">
+                </div>
+            </div>
+            <div>
+                <div class="separator"></div>
+                <div class="check-box-row">
+                    <input type="checkbox" class="toggle-extra" id="doc-term" {% if period_data == 1 %} checked {% endif %}>
+                    <label for="doc-term">Termen</label> <!-- clicking for will ceck the box-->
+                    <input type="date" class="hidden-input" value="{ period_data }">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-column">
+        <div class="form-section">
+            <div class="check-box-row">
+                <input type="checkbox" class="toggle-extra" id="rep-document" {% if allocated == 1 %} checked {% endif %}>
+                <label for="rep-document">Document repartizat</label>
+            </div>      <!-- css can only style!-->
+            <div class="button-row">
+                <button type="button" class="repart-buttons visible">Modifică repartizări</button>
+                <button type="button" class="repart-buttons visible">Vezi repartizări</button>
+                <button type="button" class="repart-buttons danger-buttons visible">Anulează repartizări</button>
             </div>
             <div class="input-group">
-                <label>Tip intrare</label>
-                <select>
-                <!-- to ask to prof -->
-                    <option value="{{type_mode}}">{{type_mode}}</option>
-                </select>
+                <label for="cont-intrare">Conținut intrare</label>
+                <textarea id="cont-intrare" name="cont-intrare" rows="3">{{description_in if description_in}}</textarea>
             </div>
         </div>
-    </div>
-    <div class="form-section">
-        <div class="input-group">
-            <label>Emitent</label>
-            <select id="issuer-select">
-                <option value="{{issuer}}">{{issuer}}</option>
-            </select>
-        </div>
-        <div class="input-group">
-            <label>Nr înregistrare emitent</label>
-            <input type="text" value="{{nr_issuer}}">
-        </div>
-        <div class="separator"></div>
-        <div class="check-box-row">
-            <label for="toggle-extra">Termen</label> <!-- clicking for will ceck the box-->
-            <input type="checkbox" class="toggle-extra">
-            <input type="date" class="hidden-input">
-        </div>
-    </div>
-</div>
-<div class="form-column" id="second-column">
-    <div class="form-section" id="second-fs">
-        <div class="check-box-row">
-            <label for="toggle-extra">Document repartizat</label>
-            <input type="checkbox" class="toggle-extra">
-        </div>      <!-- css can only style!-->
-        <div class="input-group" id="aux-input-2">
-            <button type="button" class="repart-buttons">Modifică repartizări</button>
-            <button type="button" class="repart-buttons">Vezi repartizări</button>
-            <button type="button" class="repart-buttons">Anulează repartizări</button>
-        </div>
-        <div class="separator"></div>
-        <div class="input-group" id="aux-input-1">
-            <label>Conținut intrare</label>
-            <textarea name="cont-intrare" cols="7" rows="8">{{description_in}}</textarea>
-        </div>
-    </div>
-    <div class="form-section" id="third-fs">
-        <div class="check-box-row">
-            <label for class="toggle-extra">Soluționat/Răspuns</label>
-            <input type="checkbox" id="">
-        </div>
-        <div class="separator"></div>
-        <div class="form-row">
-            <div class="input-group" id="date">
-                <label>la data</label>
-                <input type="text" value="{{solutionated_data}}">
-            </div>
-        </div>
-        <div class="separator"></div>
-        <div class="input-group">
-            <label>Conținut ieșire</label>
-            <textarea name="cont-iesire" cols="7" rows="8">{{description_out}}</textarea>
-        </div>
-        <div class="form-row">
-            <div class="input-group">
-                <label>Nr-I-Dest</label>
-                <input type="text" value="{{dest_nr}}"> 
+        <div class="form-section">
+            <div class="form-row">
+                <div class="check-box-row flex-1">
+                    <input type="checkbox" class="toggle-extra" id="solutioned-check" {% if solutioned == 1 %} checked {% endif %}>
+                    <label for="solutioned-check">Soluționat/Răspuns</label> <!--works only with id, used to click the words too-->
+                </div>
+                <div class="input-group flex-1 hidden-date">
+                    <label for="sol-date">La data</label>
+                    <input type="date" id="sol-date" value="{{ solutionated_date }}">
+                </div>
             </div>
             <div class="input-group">
-                <label>Mod ieșire</label>
-                <select>
-                    <option value="{{out_mode}}">{{out_mode}}</option>
-                </select>
+                <label for="cont-iesire">Conținut ieșire</label>
+                <textarea id="cont-iesire" name="cont-iesire" rows="3">{{ description_out if description_out }}</textarea>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="nr-dest">Nr-I-Dest</label>
+                    <input id="nr-dest" type="text" value="{{ dest_nr }}"> 
+                </div>
+                <div class="input-group">
+                    <label for="mod-iesire">Mod ieșire</label>
+                    <select id="mod-iesire">
+                        <option value="{{ out_mode }}">{{ out_mode }}</option>
+                    </select>
+                </div>
             </div>
         </div>
+        <!--render this only when Edit Mode is active-->
+        <div class="button-row">
+            <button type="submit" class="repart-buttons primary-buttons">Salvează</button>
+            <button type="button" class="repart-buttons danger-buttons">Anulează</button>
+        </div>
     </div>
-</div>
-<div class="form-section" id="fourth-fs">
-    <div class="input-group">
-        <button type="button" class="repart-buttons" >Asociere Document</button>
-        <button tpye="button" class="repart-buttons">Modificare Document</button>
-        <button type="button" class="repart-buttons">Anulare Raspuns</button>
-        <button tpye="button" class="repart-buttons">Anulare Document</button>
-        <button tpye="button" class="repart-buttons">Stergere Document</button>
-        <button tpye="button" class="repart-buttons" hx-get="/intrare" hx-target=".details-panel">Adaugare Intrare</button>
-        <button type="button" class="repart-buttons" hx-get="/iesire" hx-target=".details-panel">Adaugare Iesire</button>
-        <button type="button" class="repart-buttons" hx-get="/filter" hx-target=".details-panel">Filtrare</button>
-        <button type="button" class="repart-buttons">Anulare Filtrare</button>
-        <button type="button" class="repart-buttons" id="close">Inchidere</button>
-    </div>
-</div>
+</fieldset>
