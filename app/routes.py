@@ -2,6 +2,7 @@ from flask import render_template, request
 from app import app, forms
 import pandas_module as pd_mod
 import registry_module as reg_mod
+from datetime import timedelta, datetime, date
 import json
 
 #register the route into the object "routing table" (URL -> function) 
@@ -86,11 +87,16 @@ def card_details():
             continut_ies, repartdanu,repartizat, dtrepar, tipiesire, modexp, solras_danu, solras_data, nrinregdest, dtinregdest, nrinreg_cnx, dtinreg_cnx, inddos, mot_anul, stare, utilizator, last_update FROM registru WHERE nrinreg=%s"""
         cursor.execute(stmt,(card_nr))
         record = cursor.fetchone()
-        print(type(record))
-    return render_template('card-details.html', document_number=card_nr, document_date=card_date, input_mode=record.get('modintrare'),
-        type_mode=record.get('tipintrare'), issuer=record.get('emitent'), nr_issuer=record.get('nrinregemit'), period_days=record.get('termen_zile',0),
-        period_data=record.get('termen_data'), allocated=record.get('repartdanu'), description_in=record.get('continut_int'), solutioned=record.get('solras_danu'),
-        solutionated_date=record.get('solras_data'), description_out=record.get('continut_ies'), dest_nr=record.get('nrinregdest'), out_mode=record.get('tip_iesire'),
+        termen_zile = record.get('termen_zile')
+        #str->datetime->str so i can add days ( strptime = string parse time )
+        #the text indicates the value of each part of the string
+        termen_data =  (datetime.strptime(card_date, '%Y-%m-%d') + timedelta(days=termen_zile)).strftime('%Y-%m-%d')
+        print(f"termen_data: {termen_data}") #debug
+    return render_template('card-details.html', document_number=card_nr, document_date=card_date,
+        input_mode=record.get('modintrare'),type_mode=record.get('tipintrare'), issuer=record.get('emitent'),
+        nr_issuer=record.get('nrinregemit'), period_days=record.get('termen_zile',0), allocated=record.get('repartdanu'),
+        description_in=record.get('continut_int'), solutioned=record.get('solras_danu'), solutionated_date = termen_data,
+        description_out=record.get('continut_ies'), dest_nr=record.get('nrinregdest'), out_mode=record.get('tip_iesire'),
         modify=False)
 
 @app.route('/filter/in')

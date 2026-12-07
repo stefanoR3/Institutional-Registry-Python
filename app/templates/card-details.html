@@ -4,8 +4,8 @@
             <h3 class="section-title">1. Data Înregistrare</h3>
             <div class="form-row"><!-- numar/data -->
                 <div class="input-group" id="number"> <!-- input: document number -->
-                    <label for="doc-num">{{ document_number }}</label>
-                    <input type="text" id="doc-num">
+                    <label for="doc-num">Număr document</label>
+                    <input type="text" id="doc-num" value="{{ document_number }}">
                 </div>
                 <div class="input-group date-group"> <!-- input: document date -->
                     <label for="doc-date">La data</label>
@@ -16,14 +16,15 @@
                 <div class="input-group"> <!-- mod intrare/tip intrare-->
                     <label for="mod-intrare">Mod intrare</label>
                     <select id="mod-intrare">
-                        <option value="{{input_mode}}">{{ input_mode }}</option>
+                        <!--true evaluates all false variables, replacing them with '-'-->
+                        <option value="{{input_mode}}">{{ input_mode | default('-', true) }}</option>
                     </select>
                 </div>
                 <div class="input-group">
                     <label for="tip-intrare">Tip intrare</label>
                     <select id="tip-intrare">
                     <!-- to ask to prof -->
-                        <option value="{{ type_mode }}">{{ type_mode }}</option>
+                        <option value="{{ type_mode }}">{{ type_mode | default('-', true) }}</option>
                     </select>
                 </div>
             </div>
@@ -33,21 +34,21 @@
             <div class="form-row">
                 <div class="input-group flex-2">
                     <label for="issuer-select">Emitent</label>
-                    <select id="issuer-select">
-                        <option value="{{ issuer }}">{{ issuer }}</option>
-                    </select>
+                    <!--false triggers only when Undefined or none, true even if string ""-->
+                    <textarea id="issuer-select">{{ issuer | default('-', true) }}</textarea>
                 </div>
                 <div class="input-group flex-1">
                     <label for="issuer-inreg" id="label-checkbox">Nr înregistrare emitent</label>
-                    <input type="text" id="issuer-inreg" value="{{ nr_issuer }}">
+                    <input type="text" id="issuer-inreg" value="{{ nr_issuer | default('-', true) }}">
                 </div>
             </div>
             <div>
                 <div class="separator"></div>
                 <div class="check-box-row">
-                    <input type="checkbox" class="toggle-extra" id="doc-term" {% if period_data == 1 %} checked {% endif %}>
+                    <input type="checkbox" class="toggle-extra" id="doc-term" {% if period_days  %} checked {% endif %}>
                     <label for="doc-term">Termen</label> <!-- clicking for will ceck the box-->
-                    <input type="date" class="hidden-input" value="{ period_data }">
+                    <input type="date" class="hidden-input" id="termen-date" value="{{ solutionated_date }}">
+                    <span class="hidden-input days-left-badge {% if period_days <=3 %}urgent{% endif %}">({{ period_days }} zile)</span>
                 </div>
             </div>
         </div>
@@ -81,17 +82,17 @@
             </div>
             <div class="input-group">
                 <label for="cont-iesire">Conținut ieșire</label>
-                <textarea id="cont-iesire" name="cont-iesire" rows="3">{{ description_out if description_out }}</textarea>
+                <textarea id="cont-iesire" name="cont-iesire" rows="3">{{ description_out | default('-', true) }}</textarea>
             </div>
             <div class="form-row">
                 <div class="input-group">
                     <label for="nr-dest">Nr-I-Dest</label>
-                    <input id="nr-dest" type="text" value="{{ dest_nr }}"> 
+                    <input id="nr-dest" type="text" value="{{ dest_nr | default('-', true) }}"> 
                 </div>
                 <div class="input-group">
                     <label for="mod-iesire">Mod ieșire</label>
                     <select id="mod-iesire">
-                        <option value="{{ out_mode }}">{{ out_mode }}</option>
+                        <option value="{{ out_mode }}">{{ out_mode | default('-', true) }}</option>
                     </select>
                 </div>
             </div>

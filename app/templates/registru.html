@@ -68,9 +68,15 @@
             overflow-y: auto; /* ? */
             position: relative;
             z-index: 2;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             box-shadow: -6px 0 16px -4px rgba(15, 23, 42, 0.08),
                         6px 0 16px -4px rgba(15, 23, 42, 0.08);
         }
+
+        .details-panel::-webkit-scrollbar {
+        display: none;                  /* Hides scrollbar in Safari & WebKit browsers */
+}
 
         /* target a fieldset that is direct child > of form anywhere inside details panel */
         .details-panel form > fieldset{
@@ -108,7 +114,7 @@
         .input-group select,
         .input-group textarea{
             width: 100%;
-            padding: 0.55 rem 0.75 rem;
+            padding: 0.55rem 0.75rem;
             border: 1px solid var(--border-color);
             border-radius: 6px;
             font-family: inherit; /* inherit outer font (Inter); */
@@ -116,7 +122,13 @@
             color: var(--text-primary);
             background-color: var(--bg-surface);
             outline: none;
-            transition: border-color 0.2 ease, box-shadow 0.2 ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-group input,
+        .input-group select{
+            text-align: center;
+            text-align-last:  center; /* selected */
         }
 
         .input-group input:disabled,
@@ -360,14 +372,6 @@
             transition: opacity 0.15s ease;
         }
 
-        .hidden-input{
-            visibility:hidden; /* invisible */
-            opacity: 0;
-            width:auto;
-            pointer-events:all;
-            transition: opacity 0.15s ease;
-        }
-
         .check-box-row .hidden-input{
             margin-left: 0.45rem;
             width: 145px;
@@ -382,6 +386,17 @@
             transition: opacity 0.15 ease;
         }
 
+        /* input + hidden */
+        .check-box-row input[type="date"].hidden-input{
+            width: auto;
+            padding: 0.25rem 0.7rem;
+            font-family: inherit;
+            color: var(--text-primary);
+            background-color: #f8fafc;
+            /* transition later */
+        }
+
+        /* trigger only this specific check box row */
         .check-box-row:has(#tg:checked) .hidden-input{
             visibility: visible;
             opacity: 1;
@@ -526,6 +541,22 @@
             margin-top: 0.5rem;
         }
 
+        .check-box-row .days-left-badge{
+            font-size: 0.70rem;
+            font-weight: 500;
+            color: #64748b;
+            white-space: nowrap; /* no two lines */
+            border-radius: 999px;
+            padding: 0.5rem 0.5rem;
+            width: auto;
+        }
+
+        .check-box-row .days-left-badge.urgent{
+            color: #64748b;
+            background-color: rgba(12, 103, 155, 0.059);
+            font-weight: 600;
+        }
+
         /* -------------------------------------- */
 
         /* registru template */
@@ -547,6 +578,14 @@
             margin-bottom: 12px;
             border-bottom: 1px solid #e5e7eb;
             padding-bottom: 8px;
+        }
+
+        .input-group textarea#issuer-select{
+            resize: none;
+            overflow: hidden;
+            line-height: 1.3;
+            min-height: 80px;
+            width: 75%;
         }
 
         #issuer-select{
