@@ -1,0 +1,113 @@
+
+<form id="details">
+    <fieldset {% if modify == False %} disabled {% endif %}>
+        <div class="form-column" id="first-column">
+            <div class="form-section">
+                <h3 class="section-title">1. Data Înregistrare</h3>
+                <div class="form-row"><!-- numar/data -->
+                    <div class="input-group" id="number"> <!-- input: document number -->
+                        <label for="doc-num">Număr document</label>
+                        <input type="text" id="doc-num" value="675787">
+                    </div>
+                    <div class="input-group date-group"> <!-- input: document date -->
+                        <label for="doc-date">Din data</label>
+                        <input type="date" id="doc-date" value="2026-02-20">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group"> <!-- mod intrare/tip intrare-->
+                        <label for="mod-intrare">Mod intrare</label>
+                        <select id="mod-intrare">
+                            <option value="mail">mail</option>
+                            <option value="poștă">poștă</option>
+                            <option value="direct">direct</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="tip-intrare">Tip intrare</label>
+                        <select id="tip-intrare">
+                        <!-- to ask to prof -->
+                            <option value="hardcore">aux</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-section">
+                <h3 class="section-title">2. Detalii Emitent & Termen</h3>
+                <div class="form-row">
+                    <div class="input-group flex-2">
+                        <label for="issuer-select">Emitent</label>
+                        <select id="issuer-select">
+                            <option value="Maria Dascalu">Maria Dascalu</option>
+                            <option value="Marina Apreotesei">Marina Apreotesei</option>
+                        </select>
+                    </div>
+                    <div class="input-group flex-1">
+                        <label for="issuer-inreg" id="label-checkbox">Nr înregistrare emitent</label>
+                        <input type="text" id="issuer-inreg" value="">
+                    </div>
+                </div>
+                <div>
+                    <div class="separator"></div>
+                    <div class="check-box-row">
+                        <input type="checkbox" class="toggle-extra" id="doc-term">
+                        <label for="doc-term">Termen</label> <!-- clicking for will ceck the box-->
+                        <input type="date" class="hidden-input">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-column">
+            <div class="form-section">
+                <div class="check-box-row">
+                    <input type="checkbox" class="toggle-extra" id="rep-document">
+                    <label for="rep-document">Document repartizat</label>
+                </div>      <!-- css can only style!-->
+                <div class="button-row">
+                    <button type="button" class="repart-buttons visible">Modifică repartizări</button>
+                    <button type="button" class="repart-buttons visible">Vezi repartizări</button>
+                    <button type="button" class="repart-buttons danger-buttons visible">Anulează repartizări</button>
+                </div>
+                <div class="input-group">
+                    <label for="cont-intrare">Conținut intrare</label>
+                    <textarea id="cont-intrare" name="cont-intrare" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="form-section">
+                <div class="form-row">
+                    <div class="check-box-row flex-1">
+                        <input type="checkbox" class="toggle-extra" id="solutioned-check">
+                        <label for="solutioned-check">Soluționat/Răspuns</label> <!--works only with id, used to click the words too-->
+                    </div>
+                    <div class="input-group flex-1 hidden-date">
+                        <label for="sol-date">La data</label>
+                        <input type="date" id="sol-date" value="">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="cont-iesire">Conținut ieșire</label>
+                    <textarea id="cont-iesire" name="cont-iesire" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="nr-dest">Nr-I-Dest</label>
+                        <input id="nr-dest" type="text" value=""> 
+                    </div>
+                    <div class="input-group">
+                        <label for="mod-iesire">Mod ieșire</label>
+                        <select id="mod-iesire">
+                            <option value="mail">mail</option>
+                            <option value="poștă">poștă</option>
+                            <option value="direct">direct</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <!--render this only when Edit Mode is active-->
+            <div class="button-row">
+                <button type="submit" class="repart-buttons primary-buttons">Salvează</button>
+                <button type="button" class="repart-buttons danger-buttons">Anulează</button>
+            </div>
+        </div>
+    </fieldset>
+</form>

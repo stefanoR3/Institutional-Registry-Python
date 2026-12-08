@@ -6,7 +6,7 @@
         <button type="button" class="filter-tabs-button" hx-get="\filter\out" hx-target=".details-panel">Ieșiri</button>
     </nav>
     <div id="filter-content">
-        <form hx-post="/apply_filter" hx-target=".app-layout">
+        <form>
             {% block content %}
             {% endblock %}
         </form>

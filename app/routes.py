@@ -35,7 +35,7 @@ def registru():
     return render_template('registru.html', title='Registru', records=records, modify=False)
 
 @app.route('/filter')
-def filter():
+def filter_home():
     return render_template('filtru.html')
 
 @app.route('/apply_filter', methods=['POST']) #what about methods
@@ -91,7 +91,6 @@ def card_details():
         #str->datetime->str so i can add days ( strptime = string parse time )
         #the text indicates the value of each part of the string
         termen_data =  (datetime.strptime(card_date, '%Y-%m-%d') + timedelta(days=termen_zile)).strftime('%Y-%m-%d')
-        print(f"termen_data: {termen_data}") #debug
     return render_template('card-details.html', document_number=card_nr, document_date=card_date,
         input_mode=record.get('modintrare'),type_mode=record.get('tipintrare'), issuer=record.get('emitent'),
         nr_issuer=record.get('nrinregemit'), period_days=record.get('termen_zile',0), allocated=record.get('repartdanu'),
@@ -99,41 +98,61 @@ def card_details():
         description_out=record.get('continut_ies'), dest_nr=record.get('nrinregdest'), out_mode=record.get('tip_iesire'),
         modify=False)
 
+@app.route('/apply-filter')
+def details_home():
+    return render_template('details-panel.html')
+
 @app.route('/filter/in')
 def filter_in():
     return render_template('filtru-in.html')
 
 @app.route('/filter/in/response', methods=['POST'])
 def filter_in_outcome():
-    emitent = request.form.get('issuer', )
-    nr_emitent = request.form.get('nr_issuer')
-    cont_int = request.form.get('input_des')
-    cont_ies = request.form.get('answer')
-    int_start = request.form.get('date_from')
-    int_end = request.form.get('date_to')
+    emitent = request.form.get('issuer',None)
+    nr_emitent = request.form.get('nr_issuer', None)
+    cont_int = request.form.get('input_des', None)
+    cont_ies = request.form.get('answer', None)
+    int_start = request.form.get('date_from', None)
+    int_end = request.form.get('date_to', None)
 
     connection = reg_mod.get_connection()
     with connection.cursor() as cursor:
         stmt = """SELECT iddoc, nrinreg, dtinreg, subnrinreg, subdtinreg, inties, modintrare, tipintrare, termen_zile, termen_data, emitent, emailemitent, nrinregemit, dtinregemit, destinatar, emaildestinatar, compartiment_ies, continut_int,
             continut_ies, repartdanu, repartizat, dtrepar, tipiesire, modexp, solras_danu, solras_data, nrinregdest, dtinregdest, nrinreg_cnx, dtinreg_cnx, inddos, mot_anul, stare, utilizator, last_update FROM registru WHERE """
+
+        variables = []
         
-    if emitent is not None: stmt += "emitent = %s"
-    if nr_emitent is not None: stmt += "AND nrinregemit = %s"
-    if cont_int is not None: stmt += "AND continut_int = %s"
-    if cont_ies is not None: stmt += "AND continut_ies = %s"
-    if int_start and int_end is not None: stmt += "AND dtinreg BETWEEN %s AND %s"
-    else: 
-        if int_start is not None: stmt += "AND dtinreg = %s"
+        if emitent != "":
+            stmt += "emitent = %s AND"
+            variables += emitent
+        if nr_emitent != "":
+            stmt += "nrinregemit = %s AND"
+            variables += nr_emitent
+        if cont_int != "":
+            stmt += "continut_int = %s AND"
+            variables += cont_int
+        if cont_ies != "":
+            stmt += "continut_ies = %s AND"
+            variables += cont_ies
+        if int_start and int_end != "":
+            stmt += "dtinreg BETWEEN %s AND %s"
+            variables.append(int_start)
+            variables.append(int_end)
+        else: 
+            if int_start != "":
+                stmt += "dtinreg = %s"
+                variables += int_start
 
-    def not_None(x):
-        return x is not None
+        print(int_start, int_end)
+        print(variables)
+        if stmt[:-3]=='A':
+            stmt = stmt[:-3]
 
-    variables = [emitent, nr_emitent, cont_int, cont_ies, int_start, int_end]
-    variables = filter(not_None, variables)
-    cursor.execute(stmt,(variables))
-    records = cursor.fetchone()
+        #[:-3 to remove last AND]
+        cursor.execute(stmt,(variables))
+        records = cursor.fetchall()
 
-    return render_template('registru.html', doc_nr=records.get('nrinreg'), doc_date=records.get('dtinreg'))
+    return render_template('filtered-cards.html', in_=True, records=records)
 
 
 @app.route('/filter/out')

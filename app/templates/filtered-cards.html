@@ -1,0 +1,17 @@
+<div class="active-filters-bar is-visible">
+    <div class="registry-sidebar-header">Documente Înregistrate</div>
+    <div class="filter-bar-inner">
+        <span class="filter-status-label">Filtre active:</span> 
+        <span class="filter-symbol badge-intrare {% if in_ %} active {% endif %}" title="Filtru Intrări activ">I</span>
+        <span class="filter-symbol badge-iesire {% if out_ %} active {% endif %}" title="Filtru Ieșiri activ">E</span>
+    </div>
+</div>
+<div class="registry-list">
+    {% for record in records %}
+        <div class="document-card" hx-post="/card-details" hx-trigger="click
+        "hx-target="#details" hx-vals='{"card_nr": "{{ record.nrinreg }}", "card_date" : "{{ record.dtinreg }}" }'>
+            <div class="doc-number" name="number">{{record.nrinreg}}</div>
+            <div class="doc-date" name="date">{{record.dtinreg}}</div>
+        </div>
+    {% endfor %}
+</div>

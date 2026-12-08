@@ -951,6 +951,7 @@
 
         .filter-symbol{
             display: inline-flex;
+            visibility: hidden;
             align-items: center;
             justify-content: center;
             width: 22px;
@@ -963,6 +964,10 @@
             box-shadow: 0 1px 2px rgba(15,23,42,0.08);
             transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
                         box-shadow 0.25s ease;
+        }
+
+        .filter-symbol.active{
+            visibility: visible;
         }
 
         .filter-bar-inner{
@@ -1046,13 +1051,6 @@
     <div class="app-layout">
         <aside class="registry-sidebar"> <!--for future feets-->
             <div class="registry-sidebar-header">Documente Înregistrate</div>
-            <div class="active-filters-bar is-visible">
-                <div class="filter-bar-inner">
-                    <span class="filter-status-label">Filtre active:</span> 
-                    <span class="filter-symbol badge-intrare" title="Filtru Intrări activ">I</span>
-                    <span class="filter-symbol badge-iesire" title="Filtru Ieșiri activ">E</span>
-                </div>
-            </div>
             <div class="registry-list">
                 {% for record in records %}
                     <div class="document-card" hx-post="/card-details" hx-trigger="click
