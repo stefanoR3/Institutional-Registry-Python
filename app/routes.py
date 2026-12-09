@@ -71,7 +71,7 @@ def intrare():
 
 @app.route('/reg-details')
 def reg_details():
-    return render_template('reg-details.html')
+    return render_template('partials/details-panel.html')
 
 #methods declare what type of request the route can handle
 @app.route('/card-details', methods=['POST'])
@@ -91,7 +91,7 @@ def card_details():
         #str->datetime->str so i can add days ( strptime = string parse time )
         #the text indicates the value of each part of the string
         termen_data =  (datetime.strptime(card_date, '%Y-%m-%d') + timedelta(days=termen_zile)).strftime('%Y-%m-%d')
-    return render_template('card-details.html', document_number=card_nr, document_date=card_date,
+    return render_template('partials/card-details.html', document_number=card_nr, document_date=card_date,
         input_mode=record.get('modintrare'),type_mode=record.get('tipintrare'), issuer=record.get('emitent'),
         nr_issuer=record.get('nrinregemit'), period_days=record.get('termen_zile',0), allocated=record.get('repartdanu'),
         description_in=record.get('continut_int'), solutioned=record.get('solras_danu'), solutionated_date = termen_data,
@@ -100,11 +100,11 @@ def card_details():
 
 @app.route('/apply-filter')
 def details_home():
-    return render_template('details-panel.html')
+    return render_template('partials/details-panel.html')
 
 @app.route('/filter/in')
 def filter_in():
-    return render_template('filtru-in.html')
+    return render_template('partials/filtru-in.html')
 
 @app.route('/filter/in/response', methods=['POST'])
 def filter_in_outcome():
@@ -117,44 +117,104 @@ def filter_in_outcome():
 
     connection = reg_mod.get_connection()
     with connection.cursor() as cursor:
-        stmt = """SELECT iddoc, nrinreg, dtinreg, subnrinreg, subdtinreg, inties, modintrare, tipintrare, termen_zile, termen_data, emitent, emailemitent, nrinregemit, dtinregemit, destinatar, emaildestinatar, compartiment_ies, continut_int,
-            continut_ies, repartdanu, repartizat, dtrepar, tipiesire, modexp, solras_danu, solras_data, nrinregdest, dtinregdest, nrinreg_cnx, dtinreg_cnx, inddos, mot_anul, stare, utilizator, last_update FROM registru WHERE """
+        stmt = """SELECT iddoc, nrinreg, dtinreg FROM registru WHERE """
 
         variables = []
         
         if emitent != "":
-            stmt += "emitent = %s AND"
-            variables += emitent
+            stmt += " emitent = %s AND"
+            variables.append(emitent)
         if nr_emitent != "":
-            stmt += "nrinregemit = %s AND"
-            variables += nr_emitent
+            stmt += " nrinregemit = %s AND"
+            variables.append(nr_emitent)
         if cont_int != "":
-            stmt += "continut_int = %s AND"
-            variables += cont_int
+            stmt += " continut_int = %s AND"
+            variables.append(cont_int)
         if cont_ies != "":
-            stmt += "continut_ies = %s AND"
-            variables += cont_ies
+            stmt += " continut_ies = %s AND"
+            variables.append(cont_ies)
+
         if int_start and int_end != "":
             stmt += "dtinreg BETWEEN %s AND %s"
             variables.append(int_start)
             variables.append(int_end)
-        else: 
-            if int_start != "":
-                stmt += "dtinreg = %s"
-                variables += int_start
-
-        print(int_start, int_end)
-        print(variables)
-        if stmt[:-3]=='A':
-            stmt = stmt[:-3]
+        elif int_start != "":
+            stmt += "dtinreg >= %s"
+            variables.append(int_start)
+        elif int_end != "":
+            stmt += "dtinreg <= %s"
+            variables.append(int_end)
 
         #[:-3 to remove last AND]
+        if stmt[-3:] == 'AND':
+            stmt = stmt[:-3]
+
         cursor.execute(stmt,(variables))
         records = cursor.fetchall()
 
-    return render_template('filtered-cards.html', in_=True, records=records)
-
+    filtered_response = render_template('partials/filtered-cards.html', in_=True, records=records)
+    comeback = render_template('partials/details-panel.html', modify=False)
+    return f'''
+            {filtered_response}
+            <div hx-swap-oob="innerHTML:.details-panel">
+                {comeback}
+            </div>'''
 
 @app.route('/filter/out')
 def filter_out():
-    return render_template('filtru-out.html')
+    return render_template('partials/filtru-out.html')
+
+@app.route('/filter/out/response', methods=['POST'])
+def filter_out_outcome():
+    emitent = request.form.get('emitent', None)
+    nr_emitent = request.form.get('nr_issuer', None)
+    rep_to = request.form.get('to', None)
+    cont_int = request.form.get('input-des', None)
+    cont_ies = request.form.get('answer', None)
+    int_start = request.form.get('date_from', None)
+    int_end = request.form.get('date_to', None)
+
+    connection = reg_mod.get_connection()
+    with connection.cursor() as cursor:
+        stmt = """SELECT iddoc, nrinreg, dtinreg FROM registru WHERE """
+
+        variables = []
+
+        if emitent != "":
+            stmt += " emitent = %s AND"
+            variables.append(emitent)
+        if nr_emitent != "":
+            stmt += "nr_emitent = %s AND"
+            variables.append(nr_emitent)
+        if rep_to != "":
+            stmt += "repartizat = %s AND"
+        if cont_int != "":
+            stmt += " continut_int = %s AND"
+            variables.append(cont_int)
+        if cont_ies != "":
+            stmt += " continut_ies = %s AND"
+            variables.append(cont_ies)
+
+        if int_start and int_end != "":
+            stmt += "dtinreg BETWEEN %s AND %s"
+            variables.append(int_start)
+            variables.append(int_end)
+        elif int_start != "":
+            stmt += "dtinreg >= %s"
+            variables.append(int_start)
+        elif int_end != "":
+            stmt += "dtinreg <= %s"
+            variables.append(int_end)
+
+        cursor.execute(stmt,(variables))
+        records = cursor.fetchall()
+        
+    filtered_response = render_template('partials/filtered-cards.html', in_=True, records=records)
+    comeback = render_template('partials/details-panel.html', modify=False)
+    #does jinja render here or in html?
+    return f''' 
+            {filtered_response}
+            <div hx-swap-oob="innerHTML:.details-panel">
+                {comeback}
+            </div>'''
+

@@ -15,7 +15,6 @@
             </div>
 
         </div>
-
         <div class="input-group">
             <label for="filter-input-des">Conținut intrare</label>
             <textarea id="filter-input-des" rows="1" name="input_des" value=""></textarea>
@@ -39,8 +38,8 @@
         <div class="separator"></div>
         <div class="button-row">
             <!-- we dont use submit on anuleaza couse it would send request to the same form url (filtru-in) -->
-            <button type="submit" class="repart-buttons primary-buttons" hx-post="filter/in/response" hx-target=".registry-sidebar">Aplică filtru</button>
-            <button type="button" class="repart-buttons danger-buttons" hx-get="/reg-details" hx-target=".details-panel">Anulează filtru</button>
+            <button type="submit" class="repart-buttons primary-buttons" hx-post="/filter/in/response" hx-target=".registry-sidebar">Aplică filtru</button>
+            <button type="button" class="repart-buttons danger-buttons" hx-get="/details-panel" hx-target=".details-panel">Anulează filtru</button>
         </div>
     </div>
 {% endblock %}

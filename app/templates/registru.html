@@ -1186,7 +1186,8 @@
 
             <div class="menu-group-label">Căutare & Filtrare</div>
             <button type="button" class="repart-buttons primary-buttons" hx-get="/filter/in" hx-target=".details-panel">Filtrare</button>
-            <button type="button" class="repart-buttons danger-buttons">Anulare Filtrare</button>
+            <!--window = global browser, location = current web adress, then reload -->
+            <button type="button" class="repart-buttons danger-buttons" onclick="window.location.reload();">Anulare Filtrare</button>
 
             <div class="menu-group-label">Anulare & Ștergere</div>
             <button type="button" class="repart-buttons danger-buttons">Anulare Document</button>

@@ -8,8 +8,8 @@
 </div>
 <div class="registry-list">
     {% for record in records %}
-        <div class="document-card" hx-post="/card-details" hx-trigger="click
-        "hx-target="#details" hx-vals='{"card_nr": "{{ record.nrinreg }}", "card_date" : "{{ record.dtinreg }}" }'>
+        <div class="document-card" hx-post="/card-details" hx-trigger="click"
+        hx-target="#details" hx-vals='{"card_nr": "{{ record.nrinreg }}", "card_date" : "{{ record.dtinreg }}" }'>
             <div class="doc-number" name="number">{{record.nrinreg}}</div>
             <div class="doc-date" name="date">{{record.dtinreg}}</div>
         </div>
