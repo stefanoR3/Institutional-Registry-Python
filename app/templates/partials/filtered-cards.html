@@ -2,8 +2,10 @@
     <div class="registry-sidebar-header">Documente Înregistrate</div>
     <div class="filter-bar-inner">
         <span class="filter-status-label">Filtre active:</span> 
-        <span class="filter-symbol badge-intrare {% if in_ %} active {% endif %}" title="Filtru Intrări activ">I</span>
-        <span class="filter-symbol badge-iesire {% if out_ %} active {% endif %}" title="Filtru Ieșiri activ">E</span>
+        <span class="filter-symbol badge-intrare {% if in_ %} active {% endif %}" title="Filtru Intrări activ"
+            hx-trigger="click" hx-get="/filter_settings_in" hx-target=".details-panel">I</span>
+        <span class="filter-symbol badge-iesire {% if out_ %} active {% endif %}" title="Filtru Ieșiri activ"
+            hx-trigger="click" hx-get="/filter_settings_out" hx-target=".details-panel">E</span>
     </div>
 </div>
 <div class="registry-list">

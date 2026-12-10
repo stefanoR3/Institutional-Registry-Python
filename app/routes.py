@@ -119,38 +119,43 @@ def filter_in_outcome():
     with connection.cursor() as cursor:
         stmt = """SELECT iddoc, nrinreg, dtinreg FROM registru WHERE """
 
-        variables = []
+        filters = {}
         
         if emitent != "":
             stmt += " emitent = %s AND"
-            variables.append(emitent)
+            filters['emitent'] = emitent
         if nr_emitent != "":
             stmt += " nrinregemit = %s AND"
-            variables.append(nr_emitent)
+            filters['nr_emitent'] = nr_emitent
         if cont_int != "":
             stmt += " continut_int = %s AND"
-            variables.append(cont_int)
+            filters['cont_int'] = cont_int
         if cont_ies != "":
             stmt += " continut_ies = %s AND"
-            variables.append(cont_ies)
+            filters['cont_ies'] = cont_ies
 
         if int_start and int_end != "":
-            stmt += "dtinreg BETWEEN %s AND %s"
-            variables.append(int_start)
-            variables.append(int_end)
+            stmt += " dtinreg BETWEEN %s AND %s"
+            filters['int_start'] = int_start
+            filters['int_end'] = int_end
         elif int_start != "":
-            stmt += "dtinreg >= %s"
-            variables.append(int_start)
+            stmt += " dtinreg >= %s"
+            filters['int_start'] = int_start
         elif int_end != "":
-            stmt += "dtinreg <= %s"
-            variables.append(int_end)
+            stmt += " dtinreg <= %s"
+            filters['int_end'] = int_end
 
         #[:-3 to remove last AND]
         if stmt[-3:] == 'AND':
             stmt = stmt[:-3]
 
-        cursor.execute(stmt,(variables))
+        print(filters.values())
+
+        cursor.execute(stmt,list(filters.values()))
         records = cursor.fetchall()
+
+    with open ('json_filter_in.json','w') as outfile:
+        json.dump(filters, outfile, indent=2) 
 
     filtered_response = render_template('partials/filtered-cards.html', in_=True, records=records)
     comeback = render_template('partials/details-panel.html', modify=False)
@@ -176,40 +181,47 @@ def filter_out_outcome():
 
     connection = reg_mod.get_connection()
     with connection.cursor() as cursor:
-        stmt = """SELECT iddoc, nrinreg, dtinreg FROM registru WHERE """
+        stmt = """SELECT iddoc, nrinreg, dtinreg FROM registru WHERE"""
 
-        variables = []
+        filters = {}
 
         if emitent != "":
             stmt += " emitent = %s AND"
-            variables.append(emitent)
+            filters['emitent'] = emitent
         if nr_emitent != "":
             stmt += "nr_emitent = %s AND"
-            variables.append(nr_emitent)
+            filters['nr_emitent'] = nr_emitent
         if rep_to != "":
             stmt += "repartizat = %s AND"
+            filters['stmt'] = stmt
         if cont_int != "":
             stmt += " continut_int = %s AND"
-            variables.append(cont_int)
+            filters['cont_int'] = cont_int
         if cont_ies != "":
             stmt += " continut_ies = %s AND"
-            variables.append(cont_ies)
+            filters['cont_ies'] = cont_ies
 
         if int_start and int_end != "":
-            stmt += "dtinreg BETWEEN %s AND %s"
-            variables.append(int_start)
-            variables.append(int_end)
+            stmt += " dtinreg BETWEEN %s AND %s"
+            filters['int_start'] = int_start
+            filters.append['int_end'] = int_end
         elif int_start != "":
-            stmt += "dtinreg >= %s"
-            variables.append(int_start)
+            stmt += " dtinreg >= %s"
+            filters['int_start'] = int_start
         elif int_end != "":
-            stmt += "dtinreg <= %s"
-            variables.append(int_end)
+            stmt += " dtinreg <= %s"
+            filters['int_end'] = int_end
 
-        cursor.execute(stmt,(variables))
+        if stmt[-3:] == 'AND':
+            stmt = stmt[:-3]
+
+        cursor.execute(stmt,list(filters.values()))
         records = cursor.fetchall()
-        
-    filtered_response = render_template('partials/filtered-cards.html', in_=True, records=records)
+
+    with open ('json_filter_out.json','w') as outfile:
+        json.dump(filters, outfile, indent=2)
+
+    filtered_response = render_template('partials/filtered-cards.html', out_=True, records=records)
     comeback = render_template('partials/details-panel.html', modify=False)
     #does jinja render here or in html?
     return f''' 
@@ -218,3 +230,25 @@ def filter_out_outcome():
                 {comeback}
             </div>'''
 
+@app.route('/filter_settings_in')
+def filterin_upload():
+    filters = []
+    try:
+        with open('json_filter_in.json', 'r') as json_settings:
+            filters = json.load(json_settings)
+    #FileNotFound: file missing; DecodeError: syntax - blank
+    except(FileNotFoundError, json.JSONDecodeError):
+        return render_template('partials/filtru-in.html')
+    return render_template('partials/filtru-in.html', emitent=filters.get('emitent'), nr=filters.get('nr_emitent'),cont=filters.get('cont_int'),
+        rasp=filters.get('cont_ies'), start=filters.get('int_start'), end=filters.get('int_end'))
+
+@app.route('/filter_settings_out')
+def filterout_upload():
+    filters = []
+    try:
+        with open('json_filter_out.json', 'r') as json_settings:
+            filters = json.load(json_settings)
+    except(FileNotFoundError, json.JSONDecodeError):
+        return render_template('partials/filtru-out.html')
+    return render_template('partials/filtru-out.html', emitent=filters.get('emitent'), nr=filters.get('nr_emitent'), rep=filters.get('rep_to'),
+        cont=filters.get('cont_int'), cont_ies=filters.get('cont_ies'), start=filters.get('int_start'), end=filters.get('int_end'))

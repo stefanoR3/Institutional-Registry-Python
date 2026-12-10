@@ -7,32 +7,32 @@
         <div class="form-row">
             <div class="input-group flex-2">
                 <label for="filtru-issuer">Emitent</label>
-                <input type="text" id="filtru-issuer" name="issuer" value="">
+                <input type="text" id="filtru-issuer" name="issuer" value="{{emitent | default('', true)}}"
             </div> 
             <div class="input-group flex-1">
                 <label for="filter-nr-issuer">Nr. înreg. emitent</label>
-                <input type="text" id="filter-nr-issuer" name="nr_issuer" value="">
+                <input type="text" id="filter-nr-issuer" name="nr_issuer" value="{{nr | default('', true)}}"
             </div>
 
         </div>
         <div class="input-group">
             <label for="filter-input-des">Conținut intrare</label>
-            <textarea id="filter-input-des" rows="1" name="input_des" value=""></textarea>
+            <textarea id="filter-input-des" rows="1" name="input_des">{{cont | default('', true)}}</textarea>
         </div>
         <div class="form-row">
             <div class="input-group">
                 <label for="filter-answer">Conținut răspuns</label>
-                <textarea id="filter-answer" rows="1" name="answer" value=""></textarea>
+                <textarea id="filter-answer" rows="1" name="answer">{{rasp | default('', true)}}</textarea>
             </div>
         </div>
         <div class="form-row">
             <div class="input-group">
                 <label for="filter-in-from">Interval- De La</label>
-                <input type="date" id="filter-in-from" name="date_from" value="">
+                <input type="date" id="filter-in-from" name="date_from" value="{{start | default('', true)}}">
             </div>
             <div class="input-group">
                 <label for="filter-in-to">Interval - Până la</label>
-                <input type="date" id="filter-in-to" name="date_to" value="">
+                <input type="date" id="filter-in-to" name="date_to" value="{{end | default('', true)}}">
             </div>
         </div>
         <div class="separator"></div>

@@ -1053,8 +1053,8 @@
             <div class="registry-sidebar-header">Documente Înregistrate</div>
             <div class="registry-list">
                 {% for record in records %}
-                    <div class="document-card" hx-post="/card-details" hx-trigger="click
-                    "hx-target="#details" hx-vals='{"card_nr": "{{ record.nrinreg }}", "card_date" : "{{ record.dtinreg }}" }'>
+                    <div class="document-card" hx-post="/card-details" hx-trigger="click"
+                    hx-target="#details" hx-vals='{"card_nr": "{{ record.nrinreg }}", "card_date" : "{{ record.dtinreg }}" }'>
                         <div class="doc-number" name="number">{{record.nrinreg}}</div>
                         <div class="doc-date" name="date">{{record.dtinreg}}</div>
                     </div>
@@ -1071,11 +1071,11 @@
                             <div class="form-row"><!-- numar/data -->
                                 <div class="input-group" id="number"> <!-- input: document number -->
                                     <label for="doc-num">Număr document</label>
-                                    <input type="text" id="doc-num" value="675787">
+                                    <input type="text" id="doc-num" value="">
                                 </div>
                                 <div class="input-group date-group"> <!-- input: document date -->
                                     <label for="doc-date">Din data</label>
-                                    <input type="date" id="doc-date" value="2026-02-20">
+                                    <input type="date" id="doc-date" value="-">
                                 </div>
                             </div>
                             <div class="form-row">
@@ -1145,7 +1145,7 @@
                                 </div>
                                 <div class="input-group flex-1 hidden-date">
                                     <label for="sol-date">La data</label>
-                                    <input type="date" id="sol-date" value="">
+                                    <input type="date" id="sol-date" value="-">
                                 </div>
                             </div>
                             <div class="input-group">
