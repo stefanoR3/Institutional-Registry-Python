@@ -2,12 +2,13 @@
 
 {% block content %}
     <div class="form-section">
+        <input type="hidden" name="in_" value="1">
         <!--pressing enter inside any input aut. send request-->
         <h3 class="section-title">Filtre Intrări</h3>
         <div class="form-row">
             <div class="input-group flex-2">
                 <label for="filtru-issuer">Emitent</label>
-                <input type="text" id="filtru-issuer" name="issuer" value="{{emitent | default('', true)}}"
+                <input type="text" id="filtru-issuer" name="issuer" value="{{emitent | default('', true)}}">
             </div> 
             <div class="input-group flex-1">
                 <label for="filter-nr-issuer">Nr. înreg. emitent</label>
@@ -36,9 +37,12 @@
             </div>
         </div>
         <div class="separator"></div>
+        <!-- swap=none to avoid main swap with the remaining of return -->
+        <!-- it still would try to perform swap on the same form -->
         <div class="button-row">
             <!-- we dont use submit on anuleaza couse it would send request to the same form url (filtru-in) -->
-            <button type="submit" class="repart-buttons primary-buttons" hx-post="/filter/in/response" hx-target=".registry-sidebar">Aplică filtru</button>
+            <button type="submit" class="repart-buttons primary-buttons" hx-post="/apply_filter_both"
+                hx-target=".registry-sidebar" name="in_" value=1 hx-swap="none">Aplică filtru</button>
             <button type="button" class="repart-buttons danger-buttons" hx-get="/details-panel" hx-target=".details-panel">Anulează filtru</button>
         </div>
     </div>

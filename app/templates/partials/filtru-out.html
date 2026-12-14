@@ -2,6 +2,7 @@
 
 {% block content %}
     <div class="form-section">
+        <input type="hidden" name="out_" value="1">
         <h3 class="section-title">Filtre Ieșiri</h3>
         <div class="form-row">
             <div class="input-group flex-2">
@@ -41,7 +42,8 @@
         </div>
         <div class="separator"></div>
         <div class="button-row">
-            <button type="submit" class="repart-buttons primary-buttons" hx-post="/filter/out/response" hx-target=".registry-sidebar">Aplică filtru</button>
+            <button type="submit" class="repart-buttons primary-buttons" hx-post="/apply_filter_both"
+                 hx-target=".registry-sidebar" hx-swap="none">Aplică filtru</button>
             <button type="button" class="repart-buttons danger-buttons">Anulează filtru</button>
         </div>
     </div>
