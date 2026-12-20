@@ -4,7 +4,7 @@ import pandas_module as pd_mod
 import registry_module as reg_mod
 from datetime import timedelta, datetime, date
 import json
-import pathlib
+#import forms
 
 #register the route into the object "routing table" (URL -> function) 
 @app.route('/')
@@ -24,6 +24,29 @@ def login():
     form = forms.LoginForm()
     #render.template automatically search for templates in templates folder
     return render_template('login.html', title='Sign In', form=form)
+
+@app.route('/try_login', methods=['POST'])
+def try_login():
+    form = forms.LoginForm(request.form)
+
+    if form.username.data is None:
+        return
+
+    if form.password.data is None:
+        return 
+
+    if request.method == 'POST' and form.validate():
+        username = form.username.data
+        password = form.username.password
+
+    #if pd_mod.verify_user(username, password):
+        
+
+
+#@app.route('/apply_login', methods=['GET','POST'])
+#def apply_login():
+    #form = forms.LoginForm(request.form)
+
 
 @app.route('/registru')
 #any fetch of data will return a list of dictionaries
@@ -134,6 +157,7 @@ def filter_in_outcome():
         if cont_ies != "":
             stmt += " continut_ies = %s AND"
             filters['cont_ies'] = cont_ies
+
         if int_start and int_end != "":
             stmt += " dtinreg BETWEEN %s AND %s"
             filters['int_start'] = int_start
@@ -181,36 +205,39 @@ def filter_out_outcome():
 
     connection = reg_mod.get_connection()
     with connection.cursor() as cursor:
-        stmt = """SELECT iddoc, nrinreg, dtinreg FROM registru"""
-        conditions = []
+        stmt = """SELECT iddoc, nrinreg, dtinreg FROM registru WHERE"""
+
         filters = {}
 
         if emitent != "":
-            conditions.append(" emitent = %s AND")
+            stmt += " emitent = %s AND"
             filters['emitent'] = emitent
         if nr_emitent != "":
-            conditions.append("nrinregemit = %s AND")
+            stmt += "nr_emitent = %s AND"
             filters['nr_emitent'] = nr_emitent
         if rep_to != "":
-            conditions.append("repartizat = %s AND")
-            filters['rep_to'] = rep_to
+            stmt += "repartizat = %s AND"
+            filters['stmt'] = stmt
         if cont_int != "":
-            conditions.append(" continut_int = %s AND")
+            stmt += " continut_int = %s AND"
             filters['cont_int'] = cont_int
         if cont_ies != "":
-            conditions.append(" continut_ies = %s AND")
+            stmt += " continut_ies = %s AND"
             filters['cont_ies'] = cont_ies
 
         if int_start and int_end != "":
-            conditions.append(" dtinreg BETWEEN %s AND %s")
+            stmt += " dtinreg BETWEEN %s AND %s"
             filters['int_start'] = int_start
-            filters['int_end'] = int_end
+            filters.append['int_end'] = int_end
         elif int_start != "":
-            conditions.append(" dtinreg >= %s")
+            stmt += " dtinreg >= %s"
             filters['int_start'] = int_start
         elif int_end != "":
-            conditions.append(" dtinreg <= %s")
+            stmt += " dtinreg <= %s"
             filters['int_end'] = int_end
+
+        if stmt[-3:] == 'AND':
+            stmt = stmt[:-3]
 
         cursor.execute(stmt,list(filters.values()))
         records = cursor.fetchall()
@@ -246,128 +273,6 @@ def filterout_upload():
         with open('json_filter_out.json', 'r') as json_settings:
             filters = json.load(json_settings)
     except(FileNotFoundError, json.JSONDecodeError):
-        print('filters not found!')
-
+        return render_template('partials/filtru-out.html')
     return render_template('partials/filtru-out.html', emitent=filters.get('emitent'), nr=filters.get('nr_emitent'), rep=filters.get('rep_to'),
         cont=filters.get('cont_int'), cont_ies=filters.get('cont_ies'), start=filters.get('int_start'), end=filters.get('int_end'))
-
-@app.route('/apply_filter_both', methods=['POST'])
-def apply_both():
-    records_in = []
-    records_out = []
-
-    emitent = request.form.get('emitent', '').strip()
-    nr_emitent = request.form.get('nr_issuer', '').strip()
-    rep_to = request.form.get('to', '').strip()
-    cont_int = request.form.get('input-des', '').strip()
-    cont_ies = request.form.get('answer', '').strip()
-    int_start = request.form.get('date_from', '').strip()
-    int_end = request.form.get('date_to', '').strip()
-
-    connection = reg_mod.get_connection()
-
-    in_submitted = bool(request.form.get('in_'))
-    out_submitted = bool(request.form.get('out_'))
-    in_active = False
-    out_active = False
-
-    if in_submitted:
-        with connection.cursor() as cursor:
-            filters = {}
-            conditions = []
-            base_stmt = """SELECT iddoc, nrinreg, dtinreg FROM registru"""
-            conditions.append(" 'inties' = 'INTRARE' ")
-            if emitent:
-                conditions.append("emitent = %s")
-                filters['emitent'] = emitent
-            if nr_emitent != "":
-                conditions.append("nrinregemit = %s")
-                filters['nr_emitent'] = nr_emitent
-            if cont_int != "":
-                conditions.append("continut_int = %s")
-                filters['cont_int'] = cont_int
-            if cont_ies != "":
-                conditions.append("continut_ies = %s")
-                filters['cont_ies'] = cont_ies
-            if int_start and int_end != "":
-                conditions.append("dtinreg BETWEEN %s AND %s")
-                filters['int_start'] = int_start
-                filters['int_end'] = int_end
-            elif int_start != "":
-                conditions.append("dtinreg >= %s")
-                filters['int_start'] = int_start
-            elif int_end != "":
-                conditions.append("dtinreg <= %s")
-                filters['int_end'] = int_end
-
-            stmt = f"{base_stmt} WHERE {' AND '.join(conditions)}" if conditions else base_stmt
-            in_active = bool(filters)
-
-            cursor.execute(stmt,list(filters.values()))
-            records_in = cursor.fetchall()
-
-            with open ('json_filter_in.json','w') as outfile:
-                json.dump(filters, outfile, indent=2) 
-
-    if out_submitted:
-        with connection.cursor() as cursor:
-            conditions = []
-            filters = {}
-            base_stmt = "SELECT iddoc, nrinreg, dtinreg FROM registru"
-            conditions.append(" 'inties' = 'IESIRE' ")
-            if emitent:
-                conditions.append("emitent = %s")
-                filters['emitent'] = emitent
-            if nr_emitent:
-                conditions.append("nrinregemit = %s")
-                filters['nr_emitent'] = nr_emitent
-            if rep_to:
-                conditions.append("repartizat = %s")
-                filters['rep_to'] = rep_to
-            if cont_int:
-                conditions.append("continut_int = %s")
-                filters['cont_int'] = cont_int
-            if cont_ies:
-                conditions.append("continut_ies = %s")
-                filters['cont_ies'] = cont_ies
-            if int_start and int_end != "":
-                conditions.append("dtinreg BETWEEN %s AND %s")
-                filters['int_start'] = int_start
-                filters['int_end'] = int_end
-            elif int_start != "":
-                conditions.append("dtinreg >= %s")
-                filters['int_start'] = int_start
-            elif int_end != "":
-                conditions.append("dtinreg <= %s")
-                filters['int_end'] = int_end
-    
-            stmt=f"{base_stmt}  WHERE {' AND '.join(conditions)}" if conditions else base_stmt
-            out_active = bool(filters)
-    
-            cursor.execute(stmt,list(filters.values()))
-            records_out = cursor.fetchall()
-
-            with open ('json_filter_out.json','w') as outfile:
-                json.dump(filters, outfile, indent=2)
-
-    filter_response = render_template(
-        'partials/filtered_cards.html',
-        in_submitted = in_submitted,
-        out_submitted = out_submitted,
-        in_active = in_active,
-        out_active = out_active,
-        records_in = records_in,
-        records_out = records_out
-    )
-
-    comeback = render_template('partials/details-panel.html', modify=False)
-
-    # f string, not jinja
-    return f'''
-            {filter_response}
-            <div hx-swap-oob="innerHTML:.details-panel">
-                {comeback}
-            </div>
-        '''
-
-        

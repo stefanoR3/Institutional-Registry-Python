@@ -1,0 +1,43 @@
+<!-- Intercepted by hx-swap-oob before the main swap (which is skipped via hx-swap="none") -->
+
+<div id="active-filters-bar" hx-swap-oob="outerHTML"
+    class="active-filters-bar {%if in_ or out_ %}is-visible{% endif %}">
+    <div id="filter-bar-inner">
+        <span class="filter-status-label">Filtre active:</span>
+        {% if in_ %}
+        <span id="badge_in" class="filter-symbol badge-intrare active"
+            title="Filtru Intrări activ" hx-get="/filter-settings-in" hx-target=".details-panel">I</span>
+        {% endif %}
+        {% if out_ %}
+        <span id="badge-out" class="filter-symbol badge-iesire active"
+              title="Filtru Ieșiri activ"
+              hx-get="/filter_settings_out" hx-target=".details-panel">E</span>
+        {% endif %}
+    </div>
+</div>
+
+{% if in_submitted %}
+<div id="list-intrari" hx-swap-oob="outerHTML">
+    {% for record in records_in %}
+        <div class="document-card" hx-post="/card-details" hx-trigger="click"
+             hx-target=".details-panel" 
+             hx-vals='{"card_nr": "{{ record.nrinreg }}", "card_date": "{{ record.dtinreg }}", "type": "in"}'>
+            <div class="doc-number">{{ record.nrinreg }}</div>
+            <div class="doc-date">{{ record.dtinreg }}</div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if out_submitted %}
+<div id="list-iesiri" hx-swap-oob="outerHTML">
+    {% for record in records_out %}
+        <div class="document-card" hx-post="/card-details" hx-trigger="click"
+             hx-target=".details-panel" 
+             hx-vals='{"card_nr": "{{ record.nrinreg }}", "card_date": "{{ record.dtinreg }}", "type": "out"}'>
+            <div class="doc-number">{{ record.nrinreg }}</div>
+            <div class="doc-date">{{ record.dtinreg }}</div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}

@@ -1,18 +1,96 @@
 {% extends "base.html" %}
 
+{% block head %}
+    <style>
+        #login-page{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: calc(100vh - var(--navbar-height));
+            padding: 1.5rem;
+            box-sizing: border-box;
+            background-color: var(--bg-main);
+        }
+
+        #Login-title{
+            margin-bottom: 40px;
+            color: #1e293b;
+        }
+
+        .login-box{
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            background: radial-gradient(circle at 20% 20%, #c4cfdc 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, #9cb9de 0%, transparent 50%),
+                var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        #warning{
+            padding-top: 50px;
+        }
+
+        #Login{
+            margin-top: 50px;
+            background-color: #2564ebe0;
+            border-color: var(--accent-color);
+            color: #ffffff;
+            width: 50%;
+            padding: 0.6rem 0.85rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #cdb5e1;
+            background-color: #f8fafc;
+            color: var(--text-primary);
+            visibility: visible;
+            /* for what ?*/
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+                        transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        box-shadow 0.36s ease,
+                        background-color 0.25s ease,
+                        border-color 0.25s ease;
+        }
+
+        #Login:hover{
+            background-color: #e2e8f0;
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            z-index: 2;
+        }
+    </style>
+{% endblock %}
+
 {% block content %}
-    <h1>Sign in</h1>
-    <form action="" method="post" novalidate>
-        {{ form.hidden_tag() }}
-        <p>
-            {{ form.username.label }}<br>
-            {{ form.username(size=32) }}
-        </p>
-        <p>
-            {{ form.password.label }}<br>
-            {{ form.username(size=32) }}
-        </p>
-        <p> {{ form.remember_me() }} {{ form.remember_me.label }}</p>
-        <p>{{ form.submit() }}</p>
-    </form>
+    <div id="login-page">
+        <div class="login-box">
+            <h1 id="Login-title">Login</h1>
+            <form action="/try_login" method="POST">
+                <p>
+                    {{ form.username.label }}<br>
+                    {{ form.username(size=32) }}
+                </p>
+                <p>
+                    {{ form.password.label }}<br>
+                    {{ form.username(size=32) }}
+                </p>
+                <button type="submit" id="Login">Login</button>
+            </form>
+            <div id="warning">
+                {% for error in form.username.errors %}
+                    <p class="form_error">{{ error }}</p>
+                {% endfor %}
+                {% for error in form.password.errors %}
+                    <p class="form_error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
 {% endblock %}

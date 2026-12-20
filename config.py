@@ -2,4 +2,4 @@ import os
 
 class Config:
     #used against attacks, to generate tokens(signatures)
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'you_never_guess'
+    SECRET_KEY = '6d24f415320bf6f20dd3b3530200e8b8afa44784f7a2465eb7104d1c6fa4de8c'

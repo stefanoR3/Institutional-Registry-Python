@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 import registry_module as reg_mod
 import traceback
+from werkzeug.security import check_password_hash
 
 def format_registry_data(df:pd.DataFrame) -> pd.DataFrame:
     #used for Excel export
@@ -65,3 +66,30 @@ def get_registry_data()->pd.DataFrame:
             "continut_ies","repartdanu","repartizat","dtrepar","tipiesire","modexp","solras_danu","solras_data","nrinregdest","dtinregdest","nrinreg_cnx","dtinreg_cnx","inddos","mot_anul","stare","utilizator","last_update"
     ])
     return df
+
+def verify_user(username, password):
+    conn = reg_mod.get_connection()
+    try:
+        #(username,) -> a single-item tuple needs a trailing comma
+        with conn.cursor() as cursor:
+            cursor.execute(
+                "select id, username, password_hash, role FROM users WHERE username = %s", (username,)
+            )
+        user = cursor.fetchone()
+    finally:
+        conn.close()
+
+    #if user doesn't exist in database
+    if user is None:
+        return None
+
+    #if user exist, check password
+    if check_password_hash(user["password_hash"], password):
+        return{
+            "id": user["id"],
+            "username": user["username"],
+            "role": user["role"]
+        }
+
+    #if password didn't match
+    return None
